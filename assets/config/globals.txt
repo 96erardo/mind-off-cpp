@@ -1,0 +1,2 @@
+Font Dogica assets/fonts/dogica.ttf
+Font DogicaBold assets/fonts/dogica.ttf
