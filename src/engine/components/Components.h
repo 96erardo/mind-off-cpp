@@ -4,6 +4,8 @@
 #include "graphics/Animation.h"
 #include "graphics/Text.h"
 
+class GameEngine;
+
 class Component {
 public:
     bool has = false;
@@ -37,6 +39,21 @@ public:
     CText(const sf::Font& font) : m_text(font) {}
 
     sf::Text& text() { return m_text.text; }
+};
+
+class CScript : public Component {
+protected:
+    GameEngine* m_game = nullptr;
+
+public:
+    explicit CScript(GameEngine* g) : m_game(g) {}
+
+    virtual ~CScript() = default;
+
+    virtual void update() = 0;
+
+protected:
+    GameEngine* game() const { return m_game; }
 };
 
 class CGravity : public Component {

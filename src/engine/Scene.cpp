@@ -1,9 +1,23 @@
 #include "Scene.h"
 
-void Scene::registerAction(sf::Keyboard::Key code, const std::string& name) {
-	m_actionMap.insert_or_assign(code, name);
+void Scene::set (const std::string& action, bool value) {
+	m_actionMap.insert_or_assign(action, value);
 }
 
-const ActionMap& Scene::getActionMap() const {
-	return m_actionMap;
+bool Scene::has(const std::string& action) {
+	auto it = m_actionMap.find(action);
+
+	return it != m_actionMap.end();
+}
+
+bool Scene::pressed(const std::string& action) {
+	return m_actionMap.at(action) || false;
+}
+
+void Scene::registerBinding(sf::Keyboard::Key code, const std::string& name) {
+	m_bindings.insert_or_assign(code, name);
+}
+
+const Bindings& Scene::getBindings() const {
+	return m_bindings;
 }

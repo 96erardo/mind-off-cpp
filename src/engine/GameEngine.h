@@ -12,6 +12,8 @@ class GameEngine {
     std::string                    m_currentScene;
     Assets                         m_assets;
     Transition*                    m_transition = nullptr;
+    Scene*                         m_pendingScene = nullptr;
+    std::string                    m_pendingSceneName;
     bool                           m_running = true;
 
     void init(const sf::Vector2i& size, const std::string& configPath);

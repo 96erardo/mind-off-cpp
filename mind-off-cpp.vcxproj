@@ -165,6 +165,7 @@
     <ClCompile Include="src\engine\math\Vec2.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\menu\Scene_Menu.cpp" />
+    <ClCompile Include="src\menu\scripts\MenuScript.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\Action.h" />
@@ -181,6 +182,7 @@
     <ClInclude Include="src\engine\Scene.h" />
     <ClInclude Include="src\engine\math\Vec2.h" />
     <ClInclude Include="src\menu\Scene_Menu.h" />
+    <ClInclude Include="src\menu\scripts\MenuScript.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />

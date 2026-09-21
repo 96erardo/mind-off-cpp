@@ -8,6 +8,7 @@ class Scene_Menu : public Scene {
 	void init(const std::string& path) override;
 	void sRender(sf::RenderTarget& target) override;
 	void sMovement();
+	void sUpdate();
 
 public:
 	Scene_Menu(GameEngine* game, const std::string& assets);

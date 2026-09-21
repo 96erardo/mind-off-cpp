@@ -14,7 +14,6 @@ void Transition::init(const sf::RenderWindow& window, Scene* currentScene, Scene
 		currentScene->render(m_firstFrame);
 	}
 	if (nextScene) {
-		nextScene->update();
 		nextScene->render(m_lastFrame);
 	}
 

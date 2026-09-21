@@ -31,6 +31,19 @@ void GameEngine::update(float dt) {
 
         if (m_transition->finished()) {
             delete m_transition;
+            m_transition = nullptr;
+
+            auto currentScene = m_scenes.find(m_currentScene);
+
+            if (currentScene != m_scenes.end()) {
+                delete currentScene->second;
+                m_scenes.erase(currentScene);
+            }
+
+            m_currentScene = m_pendingSceneName;
+            m_scenes.insert_or_assign(m_currentScene, m_pendingScene);
+            m_pendingScene = nullptr;
+            m_pendingSceneName.clear();
         }
     }
     else {
@@ -71,14 +84,18 @@ void GameEngine::changeScene(const std::string& sceneName, Scene* scene, Transit
 
     if (transition) {
         m_transition = transition;
+        m_pendingScene = scene;
+        m_pendingSceneName = sceneName;
         
         m_transition->init(
             m_window, 
             currentScene != m_scenes.end() ? currentScene->second : nullptr,
-            scene
+            m_pendingScene
         );
         
         m_transition->start();
+
+        return;
     }
 
     if (currentScene != m_scenes.end()) {
@@ -155,20 +172,20 @@ void GameEngine::sUserInput() {
         }
 
         if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-            if (currentScene()->getActionMap().find(keyPressed->code) == currentScene()->getActionMap().end()) {
+            if (currentScene()->getBindings().find(keyPressed->code) == currentScene()->getBindings().end()) {
                 continue;
             }
 
-            currentScene()->doAction(Action(currentScene()->getActionMap().at(keyPressed->code), "START"));
+            currentScene()->doAction(Action(currentScene()->getBindings().at(keyPressed->code), "START"));
 
         }
 
         if (const auto* keyReleased = event->getIf<sf::Event::KeyReleased>()) {
-            if (currentScene()->getActionMap().find(keyReleased->code) == currentScene()->getActionMap().end()) {
+            if (currentScene()->getBindings().find(keyReleased->code) == currentScene()->getBindings().end()) {
                 continue;
             }
 
-            currentScene()->doAction(Action(currentScene()->getActionMap().at(keyReleased->code), "END"));
+            currentScene()->doAction(Action(currentScene()->getBindings().at(keyReleased->code), "END"));
         }
     }
 }
