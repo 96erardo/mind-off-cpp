@@ -157,6 +157,9 @@
     <ClCompile Include="src\engine\EntityManager.cpp" />
     <ClCompile Include="src\engine\GameEngine.cpp" />
     <ClCompile Include="src\engine\graphics\Animation.cpp" />
+    <ClCompile Include="src\engine\graphics\Text.cpp" />
+    <ClCompile Include="src\engine\graphics\Transition.cpp" />
+    <ClCompile Include="src\engine\graphics\transitions\Fade.cpp" />
     <ClCompile Include="src\engine\math\Physics.cpp" />
     <ClCompile Include="src\engine\Scene.cpp" />
     <ClCompile Include="src\engine\math\Vec2.cpp" />
@@ -171,6 +174,9 @@
     <ClInclude Include="src\engine\GameEngine.h" />
     <ClInclude Include="src\engine\Entity.h" />
     <ClInclude Include="src\engine\graphics\Animation.h" />
+    <ClInclude Include="src\engine\graphics\Text.h" />
+    <ClInclude Include="src\engine\graphics\Transition.h" />
+    <ClInclude Include="src\engine\graphics\transitions\Fade.h" />
     <ClInclude Include="src\engine\math\Physics.h" />
     <ClInclude Include="src\engine\Scene.h" />
     <ClInclude Include="src\engine\math\Vec2.h" />

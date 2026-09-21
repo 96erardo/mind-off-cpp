@@ -21,19 +21,44 @@ void GameEngine::init(const sf::Vector2i& size, const std::string& configPath) {
     m_window.setFramerateLimit(60);
 
     loadAssets(configPath);
-
-    // changeScene("PLAY", new Scene_Play(this, level));
 }
 
-void GameEngine::update() {
+void GameEngine::update(float dt) {    
     sUserInput();
+    
+    if (m_transition && m_transition->started()) {
+        m_transition->update(dt);
 
-    currentScene()->update();
+        if (m_transition->finished()) {
+            delete m_transition;
+        }
+    }
+    else {
+        currentScene()->update();
+    }
+}
+
+void GameEngine::render() {
+    m_window.clear(sf::Color::White);
+
+    if (m_transition && m_transition->started()) {
+        m_transition->render(m_window);
+    }
+    else {
+        currentScene()->render(m_window);
+    }
+
+    m_window.display();
 }
 
 void GameEngine::run() {
+    sf::Clock clock;
+
     while (m_window.isOpen() && isRunning()) {
-        update();
+        float dt = clock.restart().asSeconds();
+
+        update(dt);
+        render();
     }
 }
 
@@ -41,12 +66,25 @@ void GameEngine::quit() {
     m_running = false;
 }
 
-void GameEngine::changeScene(const std::string& sceneName, Scene* scene, bool endCurrentScene) {
-    if (m_scenes.find(m_currentScene) != m_scenes.end()) {
-        delete m_scenes.at(m_currentScene);
+void GameEngine::changeScene(const std::string& sceneName, Scene* scene, Transition* transition) {
+    auto currentScene = m_scenes.find(m_currentScene);
+
+    if (transition) {
+        m_transition = transition;
+        
+        m_transition->init(
+            m_window, 
+            currentScene != m_scenes.end() ? currentScene->second : nullptr,
+            scene
+        );
+        
+        m_transition->start();
     }
 
-    m_scenes.erase(m_currentScene);
+    if (currentScene != m_scenes.end()) {
+        delete currentScene->second;
+        m_scenes.erase(currentScene);
+    }
 
     m_currentScene = sceneName;
     m_scenes.insert_or_assign(sceneName, scene);
@@ -106,15 +144,6 @@ void GameEngine::loadAssets(const std::string& path) {
         }
         else if (command == "Animation") {
             file >> name >> texture >> frames >> duration >> cx >> cy;
-
-            //m_assets.addAnimation(
-            //    name,
-            //    *(m_assets.getTexture(texture)),
-            //    frames,
-            //    duration,
-            //    cx,
-            //    cy
-            //);
         }
     }
 }

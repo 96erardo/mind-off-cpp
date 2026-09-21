@@ -1,7 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include<variant>
+#include<optional>
 #include "graphics/Animation.h"
+#include "graphics/Text.h"
 
 class Component {
 public:
@@ -26,21 +27,16 @@ public:
     }
 };
 
+class CText : public Component {
+private:
+    Text m_text;
 
-using Drawable = std::variant<std::monostate, sf::Sprite, sf::Text>;
-
-class CDrawable : public Component {
 public:
-    Drawable obj;
 
-    CDrawable() = default;
+    CText() : m_text(sf::Font()) {};
+    CText(const sf::Font& font) : m_text(font) {}
 
-    CDrawable(const sf::Font& f) : obj(sf::Text(f)) {};
-
-    CDrawable(const sf::Texture& t) : obj(sf::Sprite(t)) {};
-
-    template<typename T>
-    T& object() { return std::get<T>(obj); }
+    sf::Text& text() { return m_text.text; }
 };
 
 class CGravity : public Component {

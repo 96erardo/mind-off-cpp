@@ -18,12 +18,13 @@ protected:
     bool          m_hasEnded;
 
     virtual void init(const std::string& path) = 0;
-    virtual void sRender() = 0;
+    virtual void sRender(sf::RenderTarget& target) = 0;
 
 public:
     virtual ~Scene() = default;
 
     virtual void update() = 0;
+    virtual void render(sf::RenderTarget& target) = 0;
     virtual void doAction(const Action& action) = 0;
 
     const ActionMap& getActionMap() const;

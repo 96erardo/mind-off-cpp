@@ -1,13 +1,12 @@
 #include "engine/GameEngine.h"
 #include "menu/Scene_Menu.h"
+#include "graphics/transitions/Fade.h"
 
 int main()
 {
     GameEngine game(sf::Vector2i(800, 480), "assets/config/globals.txt");
 
-    Scene_Menu menu(&game, "assets/config/globals.txt");
-
-    game.changeScene("Menu", &menu);
+    game.changeScene("Menu", new Scene_Menu(&game, "assets/config/globals.txt"), new Fade());
 
     game.run();
 }

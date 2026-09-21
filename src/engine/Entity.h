@@ -4,13 +4,9 @@
 
 typedef std::tuple<
     CTransform,
-    CDrawable,
-    CBoundingBox,
-    CGravity,
-    CLifespan,
-    CInput,
+    CText,
     CAnimation,
-    CState
+    CBoundingBox
 > ComponentTuple;
 
 class Entity {

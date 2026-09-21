@@ -4,16 +4,19 @@
 #include <map>
 #include "Scene.h"
 #include "Assets.h"
+#include "graphics/Transition.h"
 
 class GameEngine {
     sf::RenderWindow               m_window;
     std::map<std::string, Scene*>  m_scenes;
     std::string                    m_currentScene;
     Assets                         m_assets;
+    Transition*                    m_transition = nullptr;
     bool                           m_running = true;
 
     void init(const sf::Vector2i& size, const std::string& configPath);
-    void update();
+    void update(float dt);
+    void render();
     void loadAssets(const std::string& path);
     void sUserInput();
 
@@ -28,5 +31,5 @@ public:
     Scene* currentScene();
     Assets& assets();
 
-    void changeScene(const std::string& sceneName, Scene* scene, bool endCurrentScene = false);
+    void changeScene(const std::string& sceneName, Scene* scene, Transition* transition = nullptr);
 };

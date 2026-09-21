@@ -6,12 +6,13 @@ class Scene_Menu : public Scene {
 	int m_numOptions = 0;
 
 	void init(const std::string& path) override;
-	void sRender() override;
+	void sRender(sf::RenderTarget& target) override;
 	void sMovement();
 
 public:
 	Scene_Menu(GameEngine* game, const std::string& assets);
 
 	void update() override;
+	void render(sf::RenderTarget& target) override;
 	void doAction(const Action& action) override;
 };

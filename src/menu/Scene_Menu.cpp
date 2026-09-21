@@ -21,40 +21,41 @@ void Scene_Menu::init(const std::string& assets) {
 	auto font = m_game->assets().getFont("DogicaBold");
 
 	entity->addComponent<CTransform>(pos, vel, 0);
-	entity->addComponent<CDrawable>(*font);
+	entity->addComponent<CText>(*font);
 
-	entity->getComponent<CDrawable>().object<sf::Text>().setFillColor(sf::Color::Black);
-	entity->getComponent<CDrawable>().object<sf::Text>().setCharacterSize(24);
-	entity->getComponent<CDrawable>().object<sf::Text>().setString("Press Enter to Start");
+	entity->getComponent<CText>().text().setFillColor(sf::Color::Black);
+	entity->getComponent<CText>().text().setCharacterSize(24);
+	entity->getComponent<CText>().text().setString("Press Enter to Start");
 }
 
 void Scene_Menu::sMovement() {
 	for (auto entity : m_entities.getEntities()) {
 		if (entity->hasComponent<CTransform>()) {
-			if (entity->hasComponent<CDrawable>()) {
+			if (entity->hasComponent<CText>()) {
 				auto t = entity->getComponent<CTransform>();
 
-				entity->getComponent<CDrawable>().object<sf::Text>().setPosition(sf::Vector2f(t.pos.x, t.pos.y));
+				entity->getComponent<CText>().text().setPosition(sf::Vector2f(t.pos.x, t.pos.y));
 			}
 		}
 	}
 }
 
-void Scene_Menu::sRender() {
-	m_game->window().clear(sf::Color::White);
+void Scene_Menu::sRender(sf::RenderTarget& target) {
+	target.clear(sf::Color::White);
 
 	for (auto entity : m_entities.getEntities()) {
-		if (entity->hasComponent<CDrawable>()) {
-			m_game->window().draw(entity->getComponent<CDrawable>().object<sf::Text>());
+		if (entity->hasComponent<CText>()) {
+			target.draw(entity->getComponent<CText>().text());
 		}
 	}
-
-	m_game->window().display();
 }
 
 void Scene_Menu::update() {
 	m_entities.update();
 
 	sMovement();
-	sRender();
+}
+
+void Scene_Menu::render(sf::RenderTarget& target) {
+	sRender(target);
 }
