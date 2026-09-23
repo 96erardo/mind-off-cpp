@@ -166,6 +166,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\menu\Scene_Menu.cpp" />
     <ClCompile Include="src\menu\scripts\MenuScript.cpp" />
+    <ClCompile Include="src\office\Scene_Office.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\Action.h" />
@@ -183,13 +184,19 @@
     <ClInclude Include="src\engine\math\Vec2.h" />
     <ClInclude Include="src\menu\Scene_Menu.h" />
     <ClInclude Include="src\menu\scripts\MenuScript.h" />
+    <ClInclude Include="src\office\Scene_Office.h" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="assets\config\first_scene.txt" />
     <Text Include="assets\config\globals.txt" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="assets\fonts\dogica.ttf" />
     <Font Include="assets\fonts\dogicabold.ttf" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="assets\textures\office_floor.png" />
+    <Image Include="assets\textures\office_tilemap.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

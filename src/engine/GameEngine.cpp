@@ -161,6 +161,13 @@ void GameEngine::loadAssets(const std::string& path) {
         }
         else if (command == "Animation") {
             file >> name >> texture >> frames >> duration >> cx >> cy;
+
+            m_assets.addAnimation(
+                name,
+                *(m_assets.getTexture(texture)),
+                frames,
+                duration
+            );
         }
     }
 }

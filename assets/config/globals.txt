@@ -1,2 +1,4 @@
-Font Dogica assets/fonts/dogica.ttf
-Font DogicaBold assets/fonts/dogica.ttf
+Font       Dogica       assets/fonts/dogica.ttf
+Font       DogicaBold   assets/fonts/dogica.ttf
+Texture    OfficeFloor  assets/textures/office_floor.png
+Animation  Floor  OfficeFloor  1  0

@@ -18,8 +18,8 @@ void Scene_Menu::init(const std::string& assets) {
 
 	auto entity = m_entities.addEntity("menu-item");
 
-	sf::Vector2i pos(0, 0);
-	sf::Vector2i vel(0, 0);
+	sf::Vector2f pos(0.0f, 0.0f);
+	sf::Vector2f vel(0.0f, 0.0f);
 	int angle = 0;
 
 	auto font = m_game->assets().getFont("DogicaBold");

@@ -13,14 +13,14 @@ public:
 
 class CTransform : public Component {
 public:
-    sf::Vector2i  pos = { 0,0 };
-    sf::Vector2i  prevPos = { 0,0 };
-    sf::Vector2i  vel = { 0,0 };
-    sf::Vector2i  scale = { 1,1 };
+    sf::Vector2f  pos = { 0,0 };
+    sf::Vector2f  prevPos = { 0,0 };
+    sf::Vector2f  vel = { 0,0 };
+    sf::Vector2f  scale = { 1,1 };
     int   angle = 0;
 
     CTransform() {};
-    CTransform(const sf::Vector2i& p, const sf::Vector2i& v, int a) :
+    CTransform(const sf::Vector2f& p, const sf::Vector2f& v, int a) :
         pos(p),
         prevPos(p.x, p.y),
         vel(v),
@@ -74,8 +74,8 @@ public:
 
 class CBoundingBox : public Component {
 public:
-    Vec2                size = { 0,0 };
-    Vec2                halfSize = { 0,0 };
+    sf::Vector2u        size = { 0,0 };
+    sf::Vector2u        halfSize = { 0,0 };
     bool                active = true;
     float               angle = 0;
     std::vector<int>    height;
