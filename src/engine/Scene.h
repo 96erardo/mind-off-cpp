@@ -25,7 +25,7 @@ protected:
 public:
     virtual ~Scene() = default;
 
-    virtual void update() = 0;
+    virtual void update(float dt) = 0;
     virtual void render(sf::RenderTarget& target) = 0;
     virtual void doAction(const Action& action) = 0;
 

@@ -2,10 +2,14 @@
 #include "GameEngine.h"
 #include <fstream>
 
-Scene_Office::Scene_Office(GameEngine* game, const std::string& config) {
+Scene_Office::Scene_Office(
+    GameEngine* game, 
+    const std::string& sprites,
+    const std::string& script
+): m_commandRunner(script) {
     m_game = game;
 
-    init(config);
+    init(sprites);
 };
 
 void Scene_Office::doAction(const Action& action) {
@@ -15,6 +19,7 @@ void Scene_Office::doAction(const Action& action) {
 void Scene_Office::init (const std::string& config) {
     std::string command;
     std::string anim;
+    std::string name;
     int gridX, gridY = 0;
 
     std::ifstream file(config, std::ios::in);
@@ -38,10 +43,25 @@ void Scene_Office::init (const std::string& config) {
             );
 
             setGridPositionToPixel(entity, gridX, gridY);
+        } 
+        else if (command == "Character") {
+            file >> name >> anim >> gridX >> gridY;
+
+            auto entity = m_entities.addEntity(command);
+
+            entity->addComponent<CTransform>();
+
+            entity->addComponent<CAnimation>(
+                *m_game->assets().getAnimation(anim)
+            );
+
+            setGridPositionToPixel(entity, gridX, gridY);
+
+            m_characters.insert_or_assign(name, entity);
         }
     }
 
-    update();
+    update(0.0f);
 }
 
 void Scene_Office::setGridPositionToPixel (Entity* entity, int gridX, int gridY) {
@@ -49,17 +69,10 @@ void Scene_Office::setGridPositionToPixel (Entity* entity, int gridX, int gridY)
 	sf::Vector2i size = animation.animation.getSize();
     sf::Vector2u wSize = m_game->window().getSize();
 
-    std::cout << "window size: " << wSize.x << "x" << wSize.y << std::endl;
-
-	entity->getComponent<CTransform>().pos = sf::Vector2f(
-		(gridX * 16.0f) + (size.x / 2),
-        wSize.y - ((size.x / 2) - (gridY * 16.0f))
-	);
-
-    std::cout << "entity origin: " << entity->getComponent<CAnimation>().animation.getSprite().getOrigin().x;
-    std::cout << "x" << entity->getComponent<CAnimation>().animation.getSprite().getOrigin().y << std::endl;
-    std::cout << "entity position: " << entity->getComponent<CTransform>().pos.x;
-    std::cout << "x" << entity->getComponent<CTransform>().pos.y << std::endl;
+    entity->getComponent<CTransform>().pos = sf::Vector2f(
+        (gridX * 16.0f) + (size.x / 2),
+        wSize.y - abs((size.y / 2) - (gridY * 16.0f))
+    );
 }
 
 
@@ -83,9 +96,10 @@ void Scene_Office::sRender(sf::RenderTarget& target) {
     }
 }
 
-void Scene_Office::update() {
+void Scene_Office::update(float dt) {
     m_entities.update();
 
+    m_commandRunner.update(dt);
     sMovement();
 }
 

@@ -66,7 +66,7 @@ void Scene_Menu::sRender(sf::RenderTarget& target) {
 	}
 }
 
-void Scene_Menu::update() {
+void Scene_Menu::update(float dt) {
 	m_entities.update();
 
 	sUpdate();

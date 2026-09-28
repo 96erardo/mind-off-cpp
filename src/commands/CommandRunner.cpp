@@ -1,0 +1,48 @@
+#include <fstream>
+#include <iostream>
+#include "CommandRunner.h"
+#include "WaitCommand.h"
+
+CommandRunner::CommandRunner () {}
+
+CommandRunner::CommandRunner(const std::string& config) {
+	init(config);
+}
+
+void CommandRunner::init(const std::string& config) {
+	std::string command;
+	float time;
+
+	std::ifstream file(config, std::ios::in);
+
+
+	while (file >> command) {
+		if (command == "WAIT") {
+			file >> time;
+
+			m_commands.push_back(
+				std::make_unique<WaitCommand>(time)
+			);
+		}
+	}
+}
+
+void CommandRunner::update(float dt) {
+	while (m_current < m_commands.size()) {
+		auto& command = m_commands[m_current];
+
+		if (!m_started) {
+			command->start();
+			m_started = true;
+		}
+
+		const CommandStatus status = command->update(dt);
+
+		if (status == CommandStatus::Running || status == CommandStatus::Failed) {
+			return;
+		}
+
+		++m_current;
+		m_started = false;
+	}
+}

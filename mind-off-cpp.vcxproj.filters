@@ -63,6 +63,12 @@
     <ClCompile Include="src\office\Scene_Office.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\commands\WaitCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\commands\CommandRunner.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -113,10 +119,20 @@
     <ClInclude Include="src\office\Scene_Office.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\commands\ICommand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\commands\WaitCommand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\commands\CommandRunner.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />
     <Text Include="assets\config\first_scene.txt" />
+    <Text Include="assets\config\first_scene.script.txt" />
   </ItemGroup>
   <ItemGroup>
     <Font Include="assets\fonts\dogica.ttf" />
@@ -127,6 +143,9 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\textures\office_floor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\carlos_front.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

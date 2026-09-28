@@ -13,7 +13,7 @@ class Scene_Menu : public Scene {
 public:
 	Scene_Menu(GameEngine* game, const std::string& assets);
 
-	void update() override;
+	void update(float dt) override;
 	void render(sf::RenderTarget& target) override;
 	void doAction(const Action& action) override;
 };

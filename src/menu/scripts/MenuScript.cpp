@@ -7,7 +7,11 @@ void MenuScript::update() {
 	if (game()->currentScene()->has("Enter")) {
 		game()->changeScene(
 			"Office Scene",
-			new Scene_Office(game(), "assets/config/first_scene.txt"),
+			new Scene_Office(
+				game(), 
+				"assets/config/first_scene.txt",
+				"assets/config/first_scene.script.txt"
+			),
 			new Fade(2)
 		);
 	}

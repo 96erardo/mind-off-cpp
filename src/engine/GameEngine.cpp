@@ -47,7 +47,7 @@ void GameEngine::update(float dt) {
         }
     }
     else {
-        currentScene()->update();
+        currentScene()->update(dt);
     }
 }
 
@@ -130,7 +130,6 @@ void GameEngine::loadAssets(const std::string& path) {
     std::string texture;
     int frames = 0;
     int duration = 0;
-    float cx, cy = 0;
 
     std::ifstream file(path, std::ios::in);
 
@@ -160,7 +159,7 @@ void GameEngine::loadAssets(const std::string& path) {
 
         }
         else if (command == "Animation") {
-            file >> name >> texture >> frames >> duration >> cx >> cy;
+            file >> name >> texture >> frames >> duration;
 
             m_assets.addAnimation(
                 name,

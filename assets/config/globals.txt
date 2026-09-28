@@ -1,4 +1,6 @@
 Font       Dogica       assets/fonts/dogica.ttf
 Font       DogicaBold   assets/fonts/dogica.ttf
 Texture    OfficeFloor  assets/textures/office_floor.png
-Animation  Floor  OfficeFloor  1  0
+Texture    CarlosFront  assets/textures/carlos_front.png
+Animation  Floor   OfficeFloor  1  0
+Animation  Carlos  CarlosFront  4  20

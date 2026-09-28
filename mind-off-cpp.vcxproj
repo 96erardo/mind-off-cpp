@@ -151,6 +151,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="src\commands\CommandRunner.cpp" />
+    <ClCompile Include="src\commands\WaitCommand.cpp" />
     <ClCompile Include="src\engine\Action.cpp" />
     <ClCompile Include="src\engine\Assets.cpp" />
     <ClCompile Include="src\engine\Entity.cpp" />
@@ -169,6 +171,9 @@
     <ClCompile Include="src\office\Scene_Office.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\commands\CommandRunner.h" />
+    <ClInclude Include="src\commands\ICommand.h" />
+    <ClInclude Include="src\commands\WaitCommand.h" />
     <ClInclude Include="src\engine\Action.h" />
     <ClInclude Include="src\engine\Assets.h" />
     <ClInclude Include="src\engine\components\Components.h" />
@@ -187,6 +192,7 @@
     <ClInclude Include="src\office\Scene_Office.h" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="assets\config\first_scene.script.txt" />
     <Text Include="assets\config\first_scene.txt" />
     <Text Include="assets\config\globals.txt" />
   </ItemGroup>
@@ -195,6 +201,7 @@
     <Font Include="assets\fonts\dogicabold.ttf" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="assets\textures\carlos_front.png" />
     <Image Include="assets\textures\office_floor.png" />
     <Image Include="assets\textures\office_tilemap.png" />
   </ItemGroup>
