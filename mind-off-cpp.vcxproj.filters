@@ -148,5 +148,26 @@
     <Image Include="assets\textures\carlos_front.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="assets\textures\column.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\column_base.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\column_top.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\wall.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\wall_base.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\wall_up_corner.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\wall_up.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

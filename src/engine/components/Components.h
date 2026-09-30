@@ -17,7 +17,7 @@ public:
     sf::Vector2f  prevPos = { 0,0 };
     sf::Vector2f  vel = { 0,0 };
     sf::Vector2f  scale = { 1,1 };
-    int   angle = 0;
+    int           angle = 0;
 
     CTransform() {};
     CTransform(const sf::Vector2f& p, const sf::Vector2f& v, int a) :
@@ -26,7 +26,7 @@ public:
         vel(v),
         angle(a)
     {
-    }
+    };
 };
 
 class CText : public Component {

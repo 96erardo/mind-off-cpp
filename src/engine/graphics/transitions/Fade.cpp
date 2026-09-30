@@ -11,8 +11,6 @@ void Fade::update(float dt) {
 	
 	m_opacity = 255 * ((1 - std::cos(m_progress * (2 * pi))) / 2);
 
-	std::cout << m_elapsed << " " << m_progress << std::endl;
-
 	if (m_progress >= 1) {
 		end();
 	}

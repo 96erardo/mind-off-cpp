@@ -12,7 +12,7 @@ class Scene_Office : public Scene {
 	void sMovement();
 	void sRender(sf::RenderTarget& target) override;
 
-	void setGridPositionToPixel(Entity* entity, int gridX, int gridY);
+	sf::Vector2f gridToMidPixel(Entity* entity, int gridX, int gridY);
 
 public:
 	Scene_Office(

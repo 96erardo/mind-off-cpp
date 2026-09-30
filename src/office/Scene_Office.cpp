@@ -20,7 +20,7 @@ void Scene_Office::init (const std::string& config) {
     std::string command;
     std::string anim;
     std::string name;
-    int gridX, gridY = 0;
+    int gridX, gridY, angle = 0;
 
     std::ifstream file(config, std::ios::in);
 
@@ -31,31 +31,33 @@ void Scene_Office::init (const std::string& config) {
     }
 
     while (file >> command) {
-        if (command == "Sprite") {
-            file >> anim >> gridX >> gridY;
+        if (command == "Tile") {
+            file >> anim >> gridX >> gridY >> angle;
 
             auto entity = m_entities.addEntity(command);
-
-            entity->addComponent<CTransform>();
             
             entity->addComponent<CAnimation>(
                 *m_game->assets().getAnimation(anim)
             );
-
-            setGridPositionToPixel(entity, gridX, gridY);
+            
+            sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
+            entity->addComponent<CTransform>();
+            entity->getComponent<CTransform>().pos = pos;
+            entity->getComponent<CTransform>().angle = angle;
         } 
         else if (command == "Character") {
             file >> name >> anim >> gridX >> gridY;
 
             auto entity = m_entities.addEntity(command);
-
-            entity->addComponent<CTransform>();
-
+            
             entity->addComponent<CAnimation>(
                 *m_game->assets().getAnimation(anim)
             );
+            
+            sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
+            entity->addComponent<CTransform>();
+            entity->getComponent<CTransform>().pos = pos;
 
-            setGridPositionToPixel(entity, gridX, gridY);
 
             m_characters.insert_or_assign(name, entity);
         }
@@ -64,14 +66,14 @@ void Scene_Office::init (const std::string& config) {
     update(0.0f);
 }
 
-void Scene_Office::setGridPositionToPixel (Entity* entity, int gridX, int gridY) {
+sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, int gridX, int gridY) {
 	auto animation = entity->getComponent<CAnimation>();
 	sf::Vector2i size = animation.animation.getSize();
-    sf::Vector2u wSize = m_game->window().getSize();
+    sf::Vector2u wSize = m_game->window().getSize();    
 
-    entity->getComponent<CTransform>().pos = sf::Vector2f(
-        (gridX * 16.0f) + (size.x / 2),
-        wSize.y - abs((size.y / 2) - (gridY * 16.0f))
+    return  sf::Vector2f(
+        (gridX * 16.0f) + (size.x / 2.0f),
+        wSize.y - (size.y / 2.0f) - (gridY * 16.0f)
     );
 }
 
@@ -81,6 +83,10 @@ void Scene_Office::sMovement() {
         if (entity->hasComponent<CAnimation>()) {
             entity->getComponent<CAnimation>().animation.getSprite().setPosition(
                 entity->getComponent<CTransform>().pos
+            );
+
+            entity->getComponent<CAnimation>().animation.getSprite().setRotation(
+                sf::degrees(entity->getComponent<CTransform>().angle)
             );
         }
     }

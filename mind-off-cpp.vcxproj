@@ -202,8 +202,15 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="assets\textures\carlos_front.png" />
+    <Image Include="assets\textures\column.png" />
+    <Image Include="assets\textures\column_base.png" />
+    <Image Include="assets\textures\column_top.png" />
     <Image Include="assets\textures\office_floor.png" />
     <Image Include="assets\textures\office_tilemap.png" />
+    <Image Include="assets\textures\wall.png" />
+    <Image Include="assets\textures\wall_base.png" />
+    <Image Include="assets\textures\wall_up_corner.png" />
+    <Image Include="assets\textures\wall_up.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
