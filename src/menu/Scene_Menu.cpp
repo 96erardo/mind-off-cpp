@@ -1,5 +1,5 @@
 #include "Scene_Menu.h"
-#include "GameEngine.h"
+#include "engine/GameEngine.h"
 #include "scripts/MenuScript.h"
 
 Scene_Menu::Scene_Menu(GameEngine* g, const std::string& assets) {
@@ -36,10 +36,10 @@ void Scene_Menu::init(const std::string& assets) {
 	m_entities.update();
 }
 
-void Scene_Menu::sUpdate() {
+void Scene_Menu::sUpdate(float dt) {
 	for (auto entity : m_entities.getEntities()) {
 		if (entity->hasScript()) {
-			entity->script().update();
+			entity->script().update(dt);
 		}
 	}
 }
@@ -69,7 +69,7 @@ void Scene_Menu::sRender(sf::RenderTarget& target) {
 void Scene_Menu::update(float dt) {
 	m_entities.update();
 
-	sUpdate();
+	sUpdate(dt);
 	sMovement();
 }
 

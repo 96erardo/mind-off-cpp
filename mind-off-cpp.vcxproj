@@ -77,7 +77,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src\engine</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -98,7 +98,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions);SFML_STATIC</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src\engine</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -117,7 +117,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src\engine</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -138,7 +138,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions);SFML_STATIC</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src\engine</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)dependencies\SFML-3.1.0\include;$(SolutionDir)src</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -152,6 +152,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\commands\CommandRunner.cpp" />
+    <ClCompile Include="src\commands\MoveCommand.cpp" />
     <ClCompile Include="src\commands\WaitCommand.cpp" />
     <ClCompile Include="src\engine\Action.cpp" />
     <ClCompile Include="src\engine\Assets.cpp" />
@@ -168,11 +169,13 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\menu\Scene_Menu.cpp" />
     <ClCompile Include="src\menu\scripts\MenuScript.cpp" />
+    <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
     <ClCompile Include="src\office\Scene_Office.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\commands\CommandRunner.h" />
     <ClInclude Include="src\commands\ICommand.h" />
+    <ClInclude Include="src\commands\MoveCommand.h" />
     <ClInclude Include="src\commands\WaitCommand.h" />
     <ClInclude Include="src\engine\Action.h" />
     <ClInclude Include="src\engine\Assets.h" />
@@ -189,6 +192,7 @@
     <ClInclude Include="src\engine\math\Vec2.h" />
     <ClInclude Include="src\menu\Scene_Menu.h" />
     <ClInclude Include="src\menu\scripts\MenuScript.h" />
+    <ClInclude Include="src\office\scripts\OfficeScript.h" />
     <ClInclude Include="src\office\Scene_Office.h" />
   </ItemGroup>
   <ItemGroup>
@@ -207,10 +211,17 @@
     <Image Include="assets\textures\column_top.png" />
     <Image Include="assets\textures\office_floor.png" />
     <Image Include="assets\textures\office_tilemap.png" />
+    <Image Include="assets\textures\plant_1.png" />
+    <Image Include="assets\textures\plant_2.png" />
+    <Image Include="assets\textures\plant_3.png" />
+    <Image Include="assets\textures\table.png" />
+    <Image Include="assets\textures\table_horizontal.png" />
+    <Image Include="assets\textures\table_vertical.png" />
     <Image Include="assets\textures\wall.png" />
     <Image Include="assets\textures\wall_base.png" />
     <Image Include="assets\textures\wall_up_corner.png" />
     <Image Include="assets\textures\wall_up.png" />
+    <Image Include="assets\textures\you_front.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

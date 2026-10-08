@@ -1,6 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Scene.h"
+#include "engine/Scene.h"
 
 class Transition {
 	 enum Status {

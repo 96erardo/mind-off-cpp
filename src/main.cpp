@@ -1,6 +1,6 @@
 #include "engine/GameEngine.h"
 #include "menu/Scene_Menu.h"
-#include "graphics/transitions/Fade.h"
+#include "engine/graphics/transitions/Fade.h"
 
 int main()
 {

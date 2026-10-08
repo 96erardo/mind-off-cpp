@@ -1,9 +1,9 @@
 #include "MenuScript.h"
-#include "GameEngine.h"
-#include "../office/Scene_Office.h"
-#include "graphics/transitions/Fade.h"
+#include "engine/GameEngine.h"
+#include "engine/graphics/transitions/Fade.h"
+#include "office/Scene_Office.h"
 
-void MenuScript::update() {
+void MenuScript::update(float dt) {
 	if (game()->currentScene()->has("Enter")) {
 		game()->changeScene(
 			"Office Scene",

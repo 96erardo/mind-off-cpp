@@ -1,5 +1,9 @@
 #include "Scene.h"
 
+Entity* Scene::getObject(const std::string& name) {
+	return m_entities.find(name);
+}
+
 void Scene::set (const std::string& action, bool value) {
 	m_actionMap.insert_or_assign(action, value);
 }

@@ -2,6 +2,7 @@ Font       Dogica        assets/fonts/dogica.ttf
 Font       DogicaBold    assets/fonts/dogica.ttf
 Texture    OfficeFloor   assets/textures/office_floor.png
 Texture    CarlosFront   assets/textures/carlos_front.png
+Texture    YouFront      assets/textures/you_front.png
 Texture    ColumnBase    assets/textures/column_base.png
 Texture    ColumnTop     assets/textures/column_top.png
 Texture    Column        assets/textures/column.png
@@ -9,13 +10,26 @@ Texture    Wall          assets/textures/wall.png
 Texture    WallBase      assets/textures/wall_base.png
 Texture    WallUp        assets/textures/wall_up.png
 Texture    WallUpCorner  assets/textures/wall_up_corner.png
+Texture    Table         assets/textures/table.png
+Texture    TableVer      assets/textures/table_vertical.png
+Texture    TableHor      assets/textures/table_horizontal.png
+Texture    Plant1        assets/textures/plant_1.png
+Texture    Plant2        assets/textures/plant_2.png
+Texture    Plant3        assets/textures/plant_3.png
 
 Animation  Floor         OfficeFloor   1  0
 Animation  ColumnBase    ColumnBase    1  0
 Animation  ColumnTop     ColumnTop     1  0
 Animation  Column        Column        1  0
 Animation  Carlos        CarlosFront   4  20
+Animation  You           YouFront      4  20
 Animation  Wall          Wall          1  0
 Animation  WallBase      WallBase      1  0
 Animation  WallUp        WallUp        1  0
 Animation  WallUpCorner  WallUpCorner  1  0
+Animation  Table         Table         1  0
+Animation  TableVer      TableVer      1  0
+Animation  TableHor      TableHor      1  0
+Animation  Plant_1        Plant1       1  0
+Animation  Plant_2        Plant2       1  0
+Animation  Plant_3        Plant3       1  0

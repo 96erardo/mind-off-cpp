@@ -37,16 +37,24 @@ void EntityManager::update() {
         m_entityMap[add->tag()].push_back(add);
     }
 
-    for (auto it = m_worldAdd.begin(); it != m_worldAdd.end(); ++it) {
-        if (m_worldMap.find(it->first) != m_worldMap.end()) {
-            m_worldPending.insert_or_assign(it->first, m_worldMap.at(it->first));
-        }
+    m_toAdd.clear();
+}
 
-        m_worldMap.insert_or_assign(it->first, it->second);
+Entity* EntityManager::find(const std::string& name) {
+    std::cout << name << std::endl;
+    for (auto e : m_entities) {
+        if (e->tag() == name) {
+            return e;
+        }
     }
 
-    m_worldAdd.clear();
-    m_toAdd.clear();
+    for (auto e : m_toAdd) {
+        if (e->tag() == name) {
+            return e;
+        }
+    }
+
+    throw "Entity not found";
 }
 
 Entity* EntityManager::addEntity(const std::string& tag) {

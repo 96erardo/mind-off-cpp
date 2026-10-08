@@ -2,16 +2,18 @@
 #include <iostream>
 #include "CommandRunner.h"
 #include "WaitCommand.h"
+#include "MoveCommand.h"
 
 CommandRunner::CommandRunner () {}
 
-CommandRunner::CommandRunner(const std::string& config) {
+CommandRunner::CommandRunner(Scene* s, const std::string& config): m_scene(s) {
 	init(config);
 }
 
 void CommandRunner::init(const std::string& config) {
-	std::string command;
+	std::string command, name;
 	float time;
+	int dir, amount;
 
 	std::ifstream file(config, std::ios::in);
 
@@ -22,6 +24,17 @@ void CommandRunner::init(const std::string& config) {
 
 			m_commands.push_back(
 				std::make_unique<WaitCommand>(time)
+			);
+		}
+		else if (command == "MOVE") {
+			file >> name >> dir >> amount;
+
+			m_commands.push_back(
+				std::make_unique<MoveCommand>(
+					m_scene->getObject(name),
+					Direction{ dir },
+					amount
+				)
 			);
 		}
 	}
@@ -41,6 +54,8 @@ void CommandRunner::update(float dt) {
 		if (status == CommandStatus::Running || status == CommandStatus::Failed) {
 			return;
 		}
+
+		std::cout << "Finished" << std::endl;
 
 		++m_current;
 		m_started = false;

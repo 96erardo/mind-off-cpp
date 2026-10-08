@@ -321,4 +321,11 @@ Tile  Wall          19  9   0
 Tile  WallBase      18  8   0
 Tile  WallBase      19  8   0
 
-Character Carlos Carlos 0 -1
+Object  Table     13.75  5    0
+Object  Table     13.75  1.5  0
+Object  TableVer  5      2    0
+
+Character Carlos  Carlos  0   -1
+Character You     You     9    6
+
+Script src/office/

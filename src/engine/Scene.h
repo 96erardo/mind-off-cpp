@@ -19,7 +19,6 @@ protected:
     bool          m_paused;
     bool          m_hasEnded;
 
-    virtual void init(const std::string& path) = 0;
     virtual void sRender(sf::RenderTarget& target) = 0;
 
 public:
@@ -30,6 +29,8 @@ public:
     virtual void doAction(const Action& action) = 0;
 
     const Bindings& getBindings() const;
+
+    Entity* getObject(const std::string& name);
 
     void set(const std::string& action, bool value);
     bool has(const std::string& action);

@@ -1,8 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include<optional>
-#include "graphics/Animation.h"
-#include "graphics/Text.h"
+#include "engine/graphics/Animation.h"
+#include "engine/graphics/Text.h"
 
 class GameEngine;
 
@@ -50,7 +50,7 @@ public:
 
     virtual ~CScript() = default;
 
-    virtual void update() = 0;
+    virtual void update(float dt) = 0;
 
 protected:
     GameEngine* game() const { return m_game; }

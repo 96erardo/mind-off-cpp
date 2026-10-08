@@ -1,23 +1,21 @@
 #pragma once
 #include <SFML/System.hpp>
-#include "Scene.h"
-#include "Entity.h"
-#include "../commands/CommandRunner.h";
+#include "engine/Scene.h"
+#include "commands/CommandRunner.h";
 
 class Scene_Office : public Scene {
-	std::map<std::string, Entity*> m_characters;
-	CommandRunner                  m_commandRunner;
 
-	void init(const std::string& config) override;
+	void init(const std::string& config, const std::string& script);
 	void sMovement();
+	void sUpdate(float dt);
 	void sRender(sf::RenderTarget& target) override;
 
-	sf::Vector2f gridToMidPixel(Entity* entity, int gridX, int gridY);
+	sf::Vector2f gridToMidPixel(Entity* entity, float gridX, float gridY);
 
 public:
 	Scene_Office(
 		GameEngine* game, 
-		const std::string& sprites,
+		const std::string& config,
 		const std::string& script
 	);
 	

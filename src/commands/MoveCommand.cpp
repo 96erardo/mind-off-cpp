@@ -1,0 +1,60 @@
+#include "MoveCommand.h"
+
+MoveCommand::MoveCommand(Entity* e, Direction d, int u) : m_entity(e), m_units(u), m_dir(d) {
+	m_move = getMoveVector(d);
+	m_dest = e->getComponent<CTransform>().pos + (m_move * static_cast<float>(u) * 16.0f);
+}
+
+void MoveCommand::start() {
+
+}
+
+CommandStatus MoveCommand::update(float dt) {
+	float speed = 40.0f;
+	int unit = 16;
+
+	auto& transform = m_entity->getComponent<CTransform>();
+
+	if (m_dir == Direction::UP) {
+
+		transform.pos.y = std::max(
+			transform.pos.y - (speed * dt),
+			m_dest.y
+		);
+	}
+	else if (m_dir == Direction::RIGHT) {
+		transform.pos.x = std::min(
+			transform.pos.x + (speed * dt),
+			m_dest.x
+		);
+	}
+	else if (m_dir == Direction::DOWN) {
+		transform.pos.y = std::min(
+			transform.pos.y + (speed * dt),
+			m_dest.y
+		);
+	}
+	else {
+		transform.pos.x = std::max(
+			transform.pos.x - (speed * dt),
+			m_dest.x
+		);
+	}
+
+	return transform.pos == m_dest ? CommandStatus::Finished : CommandStatus::Running;
+}
+
+sf::Vector2f MoveCommand::getMoveVector(Direction direction) {
+	if (direction == Direction::UP) {
+		return sf::Vector2f(0, -1);
+	}
+	else if (direction == Direction::RIGHT) {
+		return sf::Vector2f(1, 0);
+	}
+	else if (direction == Direction::DOWN) {
+		return sf::Vector2f(0, 1);
+	}
+	else {
+		return sf::Vector2f(-1, 0);
+	}
+}

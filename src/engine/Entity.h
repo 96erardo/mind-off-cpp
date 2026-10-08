@@ -22,6 +22,7 @@ class Entity {
 
 public:
     Entity(size_t id, const std::string& tag);
+    ~Entity();
 
     size_t id() const;
     std::string tag() const;

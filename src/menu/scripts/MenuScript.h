@@ -1,9 +1,9 @@
 #pragma once
-#include "components/Components.h"
+#include "engine/components/Components.h"
 
 class MenuScript : public CScript {
 	public:
 	MenuScript(GameEngine* game) : CScript(game) {}
 
-	void update() override;
+	void update(float dt) override;
 };

@@ -1,26 +1,27 @@
-#include "Scene_Office.h"
-#include "GameEngine.h"
 #include <fstream>
+#include "engine/GameEngine.h"
+#include "Scene_Office.h"
+#include "scripts/OfficeScript.h"
 
 Scene_Office::Scene_Office(
     GameEngine* game, 
     const std::string& sprites,
     const std::string& script
-): m_commandRunner(script) {
+) {
     m_game = game;
 
-    init(sprites);
+    init(sprites, script);
 };
 
 void Scene_Office::doAction(const Action& action) {
     set(action.name(), action.type() == "START");
 };
 
-void Scene_Office::init (const std::string& config) {
+void Scene_Office::init (const std::string& config, const std::string& script) {
     std::string command;
     std::string anim;
     std::string name;
-    int gridX, gridY, angle = 0;
+    float gridX, gridY, angle = 0;
 
     std::ifstream file(config, std::ios::in);
 
@@ -45,10 +46,25 @@ void Scene_Office::init (const std::string& config) {
             entity->getComponent<CTransform>().pos = pos;
             entity->getComponent<CTransform>().angle = angle;
         } 
+        else if (command == "Object") {
+            std::cout << command << std::endl;
+            file >> anim >> gridX >> gridY >> angle;
+
+            auto entity = m_entities.addEntity(command);
+
+            entity->addComponent<CAnimation>(
+                *m_game->assets().getAnimation(anim)
+            );
+
+            sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
+            entity->addComponent<CTransform>();
+            entity->getComponent<CTransform>().pos = pos;
+            entity->getComponent<CTransform>().angle = angle;
+        }
         else if (command == "Character") {
             file >> name >> anim >> gridX >> gridY;
 
-            auto entity = m_entities.addEntity(command);
+            auto entity = m_entities.addEntity(name);
             
             entity->addComponent<CAnimation>(
                 *m_game->assets().getAnimation(anim)
@@ -57,16 +73,16 @@ void Scene_Office::init (const std::string& config) {
             sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
             entity->addComponent<CTransform>();
             entity->getComponent<CTransform>().pos = pos;
-
-
-            m_characters.insert_or_assign(name, entity);
         }
     }
+
+    auto entity = m_entities.addEntity("Script");
+    entity->addScript<OfficeScript>(m_game, this, script);
 
     update(0.0f);
 }
 
-sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, int gridX, int gridY) {
+sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, float gridX, float gridY) {
 	auto animation = entity->getComponent<CAnimation>();
 	sf::Vector2i size = animation.animation.getSize();
     sf::Vector2u wSize = m_game->window().getSize();    
@@ -75,6 +91,14 @@ sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, int gridX, int gridY) 
         (gridX * 16.0f) + (size.x / 2.0f),
         wSize.y - (size.y / 2.0f) - (gridY * 16.0f)
     );
+}
+
+void Scene_Office::sUpdate(float dt) {
+    for (auto entity : m_entities.getEntities()) {
+        if (entity->hasScript()) {
+            entity->script().update(dt);
+        }
+    }
 }
 
 
@@ -104,8 +128,8 @@ void Scene_Office::sRender(sf::RenderTarget& target) {
 
 void Scene_Office::update(float dt) {
     m_entities.update();
-
-    m_commandRunner.update(dt);
+    
+    sUpdate(dt);
     sMovement();
 }
 

@@ -69,6 +69,12 @@
     <ClCompile Include="src\commands\CommandRunner.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\office\scripts\OfficeScript.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\commands\MoveCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -128,6 +134,12 @@
     <ClInclude Include="src\commands\CommandRunner.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\office\scripts\OfficeScript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\commands\MoveCommand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />
@@ -167,6 +179,27 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\textures\wall_up.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\plant_1.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\plant_2.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\plant_3.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\table.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\table_horizontal.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\table_vertical.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\you_front.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>
