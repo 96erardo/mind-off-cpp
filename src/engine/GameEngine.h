@@ -24,6 +24,7 @@ class GameEngine {
 
 public:
     GameEngine(const sf::Vector2i& size, const std::string& configPath);
+    ~GameEngine();
 
     void run();
     void quit();

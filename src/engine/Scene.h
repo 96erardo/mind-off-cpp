@@ -22,7 +22,7 @@ protected:
     virtual void sRender(sf::RenderTarget& target) = 0;
 
 public:
-    virtual ~Scene() = default;
+    virtual ~Scene();
 
     virtual void update(float dt) = 0;
     virtual void render(sf::RenderTarget& target) = 0;

@@ -94,7 +94,7 @@ sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, float gridX, float gri
 }
 
 void Scene_Office::sUpdate(float dt) {
-    for (auto entity : m_entities.getEntities()) {
+    for (auto& entity : m_entities.getEntities()) {
         if (entity->hasScript()) {
             entity->script().update(dt);
         }
@@ -103,7 +103,7 @@ void Scene_Office::sUpdate(float dt) {
 
 
 void Scene_Office::sMovement() {
-    for (auto entity : m_entities.getEntities()) {
+    for (auto& entity : m_entities.getEntities()) {
         if (entity->hasComponent<CAnimation>()) {
             entity->getComponent<CAnimation>().animation.getSprite().setPosition(
                 entity->getComponent<CTransform>().pos
@@ -119,7 +119,7 @@ void Scene_Office::sMovement() {
 void Scene_Office::sRender(sf::RenderTarget& target) {
     target.clear(sf::Color::White);
 
-    for (auto entity : m_entities.getEntities()) {
+    for (auto& entity : m_entities.getEntities()) {
         if (entity->hasComponent<CAnimation>()) {
             target.draw(entity->getComponent<CAnimation>().animation.getSprite());
         }

@@ -8,6 +8,14 @@ GameEngine::GameEngine(const sf::Vector2i& size, const std::string& configPath) 
     init(size, configPath);
 };
 
+GameEngine::~GameEngine() {
+    auto* scene = currentScene();
+
+    if (scene != nullptr) {
+        delete scene;
+    }
+}
+
 void GameEngine::init(const sf::Vector2i& size, const std::string& configPath) {
     m_assets = Assets();
 

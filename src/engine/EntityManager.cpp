@@ -11,46 +11,29 @@ void EntityManager::init() {
 
 void EntityManager::update() {
     m_entities.erase(
-        std::remove_if(m_entities.begin(), m_entities.end(), [](Entity* e) {
+        std::remove_if(m_entities.begin(), m_entities.end(), [](const std::unique_ptr<Entity>& e) {
             return e->isActive() == false;
             }),
         m_entities.end()
     );
 
-    for (auto& [tag, entities] : m_entityMap) {
-        entities.erase(
-            std::remove_if(entities.begin(), entities.end(), [](Entity* e) {
-                if (e->isActive() == false) {
-                    delete e;
-
-                    return true;
-                }
-
-                return false;
-                }),
-            entities.end()
-        );
-    }
-
-    for (const auto add : m_toAdd) {
-        m_entities.push_back(add);
-        m_entityMap[add->tag()].push_back(add);
+    for (auto& add : m_toAdd) {
+        m_entities.push_back(std::move(add));
     }
 
     m_toAdd.clear();
 }
 
 Entity* EntityManager::find(const std::string& name) {
-    std::cout << name << std::endl;
-    for (auto e : m_entities) {
+    for (auto& e : m_entities) {
         if (e->tag() == name) {
-            return e;
+            return e.get();
         }
     }
 
-    for (auto e : m_toAdd) {
+    for (auto& e : m_toAdd) {
         if (e->tag() == name) {
-            return e;
+            return e.get();
         }
     }
 
@@ -58,17 +41,14 @@ Entity* EntityManager::find(const std::string& name) {
 }
 
 Entity* EntityManager::addEntity(const std::string& tag) {
-    Entity* entity = new Entity(m_lastId++, tag);
+    std::unique_ptr<Entity> entity = std::make_unique<Entity>(m_lastId++, tag);
+    Entity* e = entity.get();
 
-    m_toAdd.push_back(entity);
+    m_toAdd.push_back(std::move(entity));
 
-    return entity;
+    return e;
 }
 
-EntityVec EntityManager::getEntities() {
+EntityVec& EntityManager::getEntities() {
     return m_entities;
-}
-
-EntityVec EntityManager::getEntities(const std::string& tag) {
-    return m_entityMap[tag];
 }

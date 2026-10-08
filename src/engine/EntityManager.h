@@ -4,13 +4,12 @@
 #include <map>
 #include "Entity.h"
 
-typedef std::vector<Entity*> EntityVec;
+typedef std::vector<std::unique_ptr<Entity>> EntityVec;
 
 class EntityManager {
     size_t                           m_lastId = 0;
     EntityVec                        m_entities;
     EntityVec                        m_toAdd;
-    std::map<std::string, EntityVec> m_entityMap;
 
 public:
     EntityManager();
@@ -23,7 +22,5 @@ public:
 
     Entity* addEntity(const std::string& tag);
 
-    EntityVec getEntities();
-
-    EntityVec getEntities(const std::string& tag);
+    EntityVec& getEntities();
 };

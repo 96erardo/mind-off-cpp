@@ -37,7 +37,7 @@ void Scene_Menu::init(const std::string& assets) {
 }
 
 void Scene_Menu::sUpdate(float dt) {
-	for (auto entity : m_entities.getEntities()) {
+	for (auto& entity : m_entities.getEntities()) {
 		if (entity->hasScript()) {
 			entity->script().update(dt);
 		}
@@ -45,7 +45,7 @@ void Scene_Menu::sUpdate(float dt) {
 }
 
 void Scene_Menu::sMovement() {
-	for (auto entity : m_entities.getEntities()) {
+	for (auto& entity : m_entities.getEntities()) {
 		if (entity->hasComponent<CTransform>()) {
 			if (entity->hasComponent<CText>()) {
 				auto t = entity->getComponent<CTransform>();
@@ -59,7 +59,7 @@ void Scene_Menu::sMovement() {
 void Scene_Menu::sRender(sf::RenderTarget& target) {
 	target.clear(sf::Color::White);
 
-	for (auto entity : m_entities.getEntities()) {
+	for (auto& entity : m_entities.getEntities()) {
 		if (entity->hasComponent<CText>()) {
 			target.draw(entity->getComponent<CText>().text());
 		}
