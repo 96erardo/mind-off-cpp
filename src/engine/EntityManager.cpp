@@ -49,6 +49,15 @@ Entity* EntityManager::addEntity(const std::string& tag) {
     return e;
 }
 
+Entity* EntityManager::addEntity(const std::string& tag, const std::string& name) {
+    std::unique_ptr<Entity> entity = std::make_unique<Entity>(m_lastId++, tag, name);
+    Entity* e = entity.get();
+
+    m_toAdd.push_back(std::move(entity));
+
+    return e;
+}
+
 EntityVec& EntityManager::getEntities() {
     return m_entities;
 }

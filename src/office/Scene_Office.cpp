@@ -77,7 +77,7 @@ void Scene_Office::init (const std::string& config, const std::string& script) {
     }
 
     auto entity = m_entities.addEntity("Script");
-    entity->addScript<OfficeScript>(m_game, this, script);
+    entity->addComponent<OfficeScript>(m_game, this, script);
 
     update(0.0f);
 }
@@ -95,8 +95,8 @@ sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, float gridX, float gri
 
 void Scene_Office::sUpdate(float dt) {
     for (auto& entity : m_entities.getEntities()) {
-        if (entity->hasScript()) {
-            entity->script().update(dt);
+        if (entity->hasComponent<OfficeScript>()) {
+            entity->getComponent<OfficeScript>().update(dt);
         }
     }
 }

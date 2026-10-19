@@ -22,5 +22,7 @@ public:
 
     Entity* addEntity(const std::string& tag);
 
+    Entity* addEntity(const std::string& tag, const std::string& name);
+
     EntityVec& getEntities();
 };

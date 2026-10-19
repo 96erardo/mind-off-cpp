@@ -9,6 +9,8 @@ class GameEngine;
 class Component {
 public:
     bool has = false;
+
+    virtual ~Component() = default;
 };
 
 class CTransform : public Component {

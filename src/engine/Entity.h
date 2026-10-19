@@ -6,21 +6,19 @@
 #include <utility>
 #include "components/Components.h"
 
-typedef std::tuple<
-    CTransform,
-    CText,
-    CAnimation,
-    CBoundingBox
-> ComponentTuple;
+typedef std::vector<std::unique_ptr<Component>> Components;
 
 class Entity {
-    size_t         m_id = 0;
-    std::string    m_tag = "default";
-    bool           m_active = true;
-    ComponentTuple m_components;
-    std::unique_ptr<CScript> m_script;
+    size_t               m_id = 0;
+    std::string          m_tag = "default";
+    std::string          m_name = "";
+    bool                 m_active = true;
+    Components           m_components;
+    Entity*              m_parent;
+    std::vector<Entity*> m_children;
 
 public:
+    Entity(size_t id, const std::string& tag, const std::string& name);
     Entity(size_t id, const std::string& tag);
     ~Entity();
 
@@ -29,48 +27,59 @@ public:
     bool isActive() const;
     void destroy();
 
+    Entity* parent();
+    Entity* children(const std::string& name);
+
     template <typename T, typename... TArgs>
     T& addComponent(TArgs&&... mArgs) {
-        auto& component = getComponent<T>();
-        component = T(std::forward<TArgs>(mArgs)...);
-        component.has = true;
+        T* component = new T(std::forward<TArgs>(mArgs)...);
+        std::unique_ptr<T> p{ component };
 
-        return component;
-    }
+        m_components.push_back(std::move(p));
 
-    template <typename T, typename... TArgs>
-    T& addScript(TArgs&&... args) {
-        static_assert(std::is_base_of_v<CScript, T>,
-            "T must derive from CScript");
-
-        m_script = std::make_unique<T>(std::forward<TArgs>(args)...);
-        m_script->has = true;
-
-        return static_cast<T&>(*m_script);
-    }
-
-    bool hasScript() const {
-        return m_script != nullptr;
-    }
-
-    CScript& script() {
-        return *m_script;
+        return *component;
     }
 
     template <typename T>
     T& getComponent() {
-        return std::get<T>(m_components);
+        static_assert(std::is_base_of_v<Component, T>);
+
+        for (const auto& component : m_components) {
+            if (auto* match = dynamic_cast<T*>(component.get())) {
+                return *match;
+            }
+        }
+
+        throw "Could not find Component";
     }
 
     template <typename T>
     void removeComponent() {
-        auto& component = getComponent<T>();
-        component = T();
-        component.has = false;
+        static_assert(std::is_base_of_v<Component, T>);
+
+        auto it = std::find_if(
+            m_components.begin(),
+            m_components.end(),
+            [](const std::unique_ptr<Component>& component) {
+                return dynamic_cast<T*>(component.get()) != nullptr;
+            }
+        );
+
+        if (it != m_components.end()) {
+            m_components.erase(it);
+        }
     }
 
     template <typename T>
     bool hasComponent() const {
-        return std::get<T>(m_components).has;
+        static_assert(std::is_base_of_v<Component, T>);
+
+        for (const auto& component : m_components) {
+            if (auto* match = dynamic_cast<T*>(component.get())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 };

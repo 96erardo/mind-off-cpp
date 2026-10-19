@@ -1,8 +1,12 @@
 #include <iostream>
 #include "Entity.h"
 
-Entity::Entity(size_t id, const std::string& tag) : m_id(id), m_tag(tag) {
-	m_components = std::make_tuple(CTransform(), CText(), CAnimation(), CBoundingBox());
+Entity::Entity(size_t id, const std::string& tag, const std::string& name) : m_id(id), m_tag(tag), m_name(name), m_components{} {
+
+};
+
+Entity::Entity(size_t id, const std::string& tag) : m_id(id), m_tag(tag), m_components{} {
+
 };
 
 Entity::~Entity() {
@@ -15,6 +19,14 @@ size_t Entity::id() const {
 
 std::string Entity::tag() const {
 	return m_tag;
+}
+
+Entity* Entity::parent() {
+	return m_parent;
+}
+
+Entity* Entity::children(const std::string& name) {
+	return m_parent;
 }
 
 bool Entity::isActive() const {

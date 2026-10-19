@@ -1,0 +1,14 @@
+entities:
+  - name: "Root"
+    tag: "System"
+  - name: "Title"
+    tag: "Text"
+    transform:
+      position: [0.0, 0.0]
+      angle: 0
+    text:
+      position: [0.0, 0.0]
+      value: "Press Enter to Start"
+      font: Dogica
+      size: 18
+      color: [0,0,0,255]
