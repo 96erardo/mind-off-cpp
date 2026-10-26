@@ -31,6 +31,23 @@ public:
     };
 };
 
+class CDrawable : public Component, public sf::Drawable, public sf::Transformable {
+};
+
+class CText2 : public CDrawable {
+private:
+    sf::Text m_text;
+
+public:
+    CText2(const sf::Font& font) : m_text(font) {};
+
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+    void setPosition(const sf::Vector2f& position);
+    void setCharacterSize(unsigned int size);
+    void setString(const sf::String& string);
+    void setFillColor(const sf::Color& color);
+};
+
 class CText : public Component {
 private:
     Text m_text;

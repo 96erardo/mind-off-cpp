@@ -1,7 +1,9 @@
 #pragma once
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <tuple>
+#include <typeinfo>
 #include <type_traits>
 #include <utility>
 #include "components/Components.h"
@@ -53,7 +55,9 @@ public:
             }
         }
 
-        throw "Could not find Component";
+        throw std::runtime_error(
+            std::string("Could not find Component: ") + typeid(T).name()
+        );
     }
 
     template <typename T>

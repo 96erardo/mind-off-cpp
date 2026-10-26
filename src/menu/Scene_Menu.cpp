@@ -30,10 +30,10 @@ void Scene_Menu::sUpdate(float dt) {
 void Scene_Menu::sMovement() {
 	for (auto& entity : m_entities.getEntities()) {
 		if (entity->hasComponent<CTransform>()) {
-			if (entity->hasComponent<CText>()) {
+			if (entity->hasComponent<CDrawable>()) {
 				auto t = entity->getComponent<CTransform>();
 
-				entity->getComponent<CText>().text().setPosition(sf::Vector2f(t.pos.x, t.pos.y));
+				entity->getComponent<CDrawable>().setPosition(sf::Vector2f(t.pos.x, t.pos.y));
 			}
 		}
 	}
@@ -43,8 +43,8 @@ void Scene_Menu::sRender(sf::RenderTarget& target) {
 	target.clear(sf::Color::White);
 
 	for (auto& entity : m_entities.getEntities()) {
-		if (entity->hasComponent<CText>()) {
-			target.draw(entity->getComponent<CText>().text());
+		if (entity->hasComponent<CDrawable>()) {
+			target.draw(entity->getComponent<CDrawable>());
 		}
 	}
 }

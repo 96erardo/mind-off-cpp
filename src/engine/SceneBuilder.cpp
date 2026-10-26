@@ -30,18 +30,15 @@ void SceneBuilder::build() {
 		if (e["text"].IsDefined()) {
 			const YAML::Node text = e["text"];
 			
-			auto component = entity->addComponent<CText>(
+			auto component = entity->addComponent<CText2>(
 				*m_assetsManager.getFont(text["font"].as<std::string>())
 			);
 
-			component.text().setPosition(
-				sf::Vector2f(text["position"][0].as<float>(), text["position"][1].as<float>())
-			);
-
-			entity->getComponent<CText>().text().setCharacterSize(text["size"].as<int>());
-			entity->getComponent<CText>().text().setString(text["value"].as<std::string>());
+			entity->getComponent<CText2>().setPosition(sf::Vector2f(text["position"][0].as<float>(), text["position"][1].as<float>()));
+			entity->getComponent<CText2>().setCharacterSize(text["size"].as<int>());
+			entity->getComponent<CText2>().setString(text["value"].as<std::string>());
 			
-			entity->getComponent<CText>().text().setFillColor(
+			entity->getComponent<CText2>().setFillColor(
 				sf::Color(
 					text["color"][0].as<std::uint8_t>(),
 					text["color"][1].as<std::uint8_t>(),
