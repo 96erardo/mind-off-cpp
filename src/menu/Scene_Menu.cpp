@@ -2,7 +2,7 @@
 #include "engine/GameEngine.h"
 #include "scripts/MenuScript.h"
 
-Scene_Menu::Scene_Menu(GameEngine* g, const std::string& assets): m_sceneBuilder(assets, &m_entities, g->assets()) {
+Scene_Menu::Scene_Menu(GameEngine* g, const std::string& assets): m_sceneBuilder(assets, g, &m_entities, g->assets()) {
 	m_game = g;
 
 	init(assets);
@@ -15,23 +15,6 @@ void Scene_Menu::doAction(const Action& action) {
 void Scene_Menu::init(const std::string& assets) {
 	registerBinding(sf::Keyboard::Key::Enter, "Enter");
 	registerBinding(sf::Keyboard::Key::Space, "Enter");
-
-	//auto entity = m_entities.addEntity("menu-item");
-
-	//sf::Vector2f pos(0.0f, 0.0f);
-	//sf::Vector2f vel(0.0f, 0.0f);
-	//int angle = 0;
-
-	//auto font = m_game->assets().getFont("DogicaBold");
-
-	//entity->addComponent<MenuScript>(m_game);
-	//entity->addComponent<CTransform>(pos, vel, 0);
-	//entity->addComponent<CText>(*font);
-
-	//entity->getComponent<CText>().text().setPosition(sf::Vector2f(pos.x, pos.y));
-	//entity->getComponent<CText>().text().setFillColor(sf::Color::Black);
-	//entity->getComponent<CText>().text().setCharacterSize(24);
-	//entity->getComponent<CText>().text().setString("Press Enter to Start");
 
 	m_entities.update();
 }

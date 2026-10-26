@@ -1,8 +1,8 @@
-#include <SFML/Graphics.hpp>
-#include <fstream>
 #include <map>
-#include "Action.h"
+#include <fstream>
+#include <SFML/Graphics.hpp>
 #include "GameEngine.h"
+#include "Action.h"
 
 GameEngine::GameEngine(const sf::Vector2i& size, const std::string& configPath) {
     init(size, configPath);

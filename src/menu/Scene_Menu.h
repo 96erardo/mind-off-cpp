@@ -3,8 +3,8 @@
 #include "engine/SceneBuilder.h"
 
 class Scene_Menu : public Scene {
-	int m_selected = 0;
-	int m_numOptions = 0;
+	int          m_selected = 0;
+	int          m_numOptions = 0;
 	SceneBuilder m_sceneBuilder;
 
 	void init(const std::string& path);

@@ -30,6 +30,9 @@ public:
     Entity* parent();
     Entity* children(const std::string& name);
 
+    void setParent(Entity* e);
+    void addChildren(Entity*);
+
     template <typename T, typename... TArgs>
     T& addComponent(TArgs&&... mArgs) {
         T* component = new T(std::forward<TArgs>(mArgs)...);

@@ -16,6 +16,7 @@ Texture    TableHor      assets/textures/table_horizontal.png
 Texture    Plant1        assets/textures/plant_1.png
 Texture    Plant2        assets/textures/plant_2.png
 Texture    Plant3        assets/textures/plant_3.png
+Texture    OfficeTileMap assets/textures/office_tilemap_complete.png
 
 Animation  Floor         OfficeFloor   1  0
 Animation  ColumnBase    ColumnBase    1  0

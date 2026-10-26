@@ -3,6 +3,7 @@
 #include <map>
 #include "Action.h"
 #include "EntityManager.h"
+#include "SceneBuilder.h"
 
 class GameEngine;
 

@@ -7,7 +7,7 @@ Scene_Office::Scene_Office(
     GameEngine* game, 
     const std::string& sprites,
     const std::string& script
-) {
+): m_sceneBuilder(sprites, game, &m_entities, game->assets()) {
     m_game = game;
 
     init(sprites, script);
@@ -18,66 +18,66 @@ void Scene_Office::doAction(const Action& action) {
 };
 
 void Scene_Office::init (const std::string& config, const std::string& script) {
-    std::string command;
-    std::string anim;
-    std::string name;
-    float gridX, gridY, angle = 0;
+    //std::string command;
+    //std::string anim;
+    //std::string name;
+    //float gridX, gridY, angle = 0;
 
-    std::ifstream file(config, std::ios::in);
+    //std::ifstream file(config, std::ios::in);
 
-    if (!file) {
-        std::cout << "Could not find file: " << config;
+    //if (!file) {
+    //    std::cout << "Could not find file: " << config;
 
-        return;
-    }
+    //    return;
+    //}
 
-    while (file >> command) {
-        if (command == "Tile") {
-            file >> anim >> gridX >> gridY >> angle;
+    //while (file >> command) {
+    //    if (command == "Tile") {
+    //        file >> anim >> gridX >> gridY >> angle;
 
-            auto entity = m_entities.addEntity(command);
-            
-            entity->addComponent<CAnimation>(
-                *m_game->assets().getAnimation(anim)
-            );
-            
-            sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
-            entity->addComponent<CTransform>();
-            entity->getComponent<CTransform>().pos = pos;
-            entity->getComponent<CTransform>().angle = angle;
-        } 
-        else if (command == "Object") {
-            std::cout << command << std::endl;
-            file >> anim >> gridX >> gridY >> angle;
+    //        auto entity = m_entities.addEntity(command);
+    //        
+    //        entity->addComponent<CAnimation>(
+    //            *m_game->assets().getAnimation(anim)
+    //        );
+    //        
+    //        sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
+    //        entity->addComponent<CTransform>();
+    //        entity->getComponent<CTransform>().pos = pos;
+    //        entity->getComponent<CTransform>().angle = angle;
+    //    } 
+    //    else if (command == "Object") {
+    //        std::cout << command << std::endl;
+    //        file >> anim >> gridX >> gridY >> angle;
 
-            auto entity = m_entities.addEntity(command);
+    //        auto entity = m_entities.addEntity(command);
 
-            entity->addComponent<CAnimation>(
-                *m_game->assets().getAnimation(anim)
-            );
+    //        entity->addComponent<CAnimation>(
+    //            *m_game->assets().getAnimation(anim)
+    //        );
 
-            sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
-            entity->addComponent<CTransform>();
-            entity->getComponent<CTransform>().pos = pos;
-            entity->getComponent<CTransform>().angle = angle;
-        }
-        else if (command == "Character") {
-            file >> name >> anim >> gridX >> gridY;
+    //        sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
+    //        entity->addComponent<CTransform>();
+    //        entity->getComponent<CTransform>().pos = pos;
+    //        entity->getComponent<CTransform>().angle = angle;
+    //    }
+    //    else if (command == "Character") {
+    //        file >> name >> anim >> gridX >> gridY;
 
-            auto entity = m_entities.addEntity(name);
-            
-            entity->addComponent<CAnimation>(
-                *m_game->assets().getAnimation(anim)
-            );
-            
-            sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
-            entity->addComponent<CTransform>();
-            entity->getComponent<CTransform>().pos = pos;
-        }
-    }
+    //        auto entity = m_entities.addEntity(name);
+    //        
+    //        entity->addComponent<CAnimation>(
+    //            *m_game->assets().getAnimation(anim)
+    //        );
+    //        
+    //        sf::Vector2f pos = gridToMidPixel(entity, gridX, gridY);
+    //        entity->addComponent<CTransform>();
+    //        entity->getComponent<CTransform>().pos = pos;
+    //    }
+    //}
 
-    auto entity = m_entities.addEntity("Script");
-    entity->addComponent<OfficeScript>(m_game, this, script);
+    //auto entity = m_entities.addEntity("Script");
+    //entity->addComponent<OfficeScript>(m_game, this, script);
 
     update(0.0f);
 }
@@ -122,6 +122,10 @@ void Scene_Office::sRender(sf::RenderTarget& target) {
     for (auto& entity : m_entities.getEntities()) {
         if (entity->hasComponent<CAnimation>()) {
             target.draw(entity->getComponent<CAnimation>().animation.getSprite());
+        }
+
+        if (entity->hasComponent<CTileMap>()) {
+            target.draw(entity->getComponent<CTileMap>());
         }
     }
 }

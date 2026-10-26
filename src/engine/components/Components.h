@@ -1,6 +1,6 @@
 #pragma once
+#include <optional>
 #include <SFML/Graphics.hpp>
-#include<optional>
 #include "engine/graphics/Animation.h"
 #include "engine/graphics/Text.h"
 
@@ -56,6 +56,19 @@ public:
 
 protected:
     GameEngine* game() const { return m_game; }
+};
+
+class CTileMap : public Component, public sf::Drawable, public sf::Transformable {
+public:
+    CTileMap() {};
+
+    bool load(const sf::Texture& texture, sf::Vector2u tileSize, const int* tiles, unsigned int width, unsigned int height);
+
+private:
+    sf::Texture     m_tileset;
+    sf::VertexArray m_vertices;
+
+    virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 
 class CGravity : public Component {

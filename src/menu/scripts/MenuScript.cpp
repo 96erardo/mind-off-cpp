@@ -9,7 +9,7 @@ void MenuScript::update(float dt) {
 			"Office Scene",
 			new Scene_Office(
 				game(), 
-				"assets/config/first_scene.txt",
+				"assets/config/office_start_scene.yaml",
 				"assets/config/first_scene.script.txt"
 			),
 			new Fade(2)

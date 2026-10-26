@@ -21,6 +21,14 @@ std::string Entity::tag() const {
 	return m_tag;
 }
 
+void Entity::setParent(Entity* e) {
+	m_parent = e;
+}
+
+void Entity::addChildren(Entity* e) {
+	m_children.push_back(e);
+}
+
 Entity* Entity::parent() {
 	return m_parent;
 }

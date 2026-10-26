@@ -75,6 +75,12 @@
     <ClCompile Include="src\commands\MoveCommand.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\engine\SceneBuilder.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\components\CTileMap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -140,6 +146,9 @@
     <ClInclude Include="src\commands\MoveCommand.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\engine\SceneBuilder.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />
@@ -202,5 +211,12 @@
     <Image Include="assets\textures\you_front.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="assets\textures\office_tilemap_complete.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\config\menu_scene.yaml" />
+    <None Include="assets\config\office_start_scene.yaml" />
   </ItemGroup>
 </Project>

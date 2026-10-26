@@ -181,6 +181,7 @@
     <ClInclude Include="src\engine\Action.h" />
     <ClInclude Include="src\engine\Assets.h" />
     <ClInclude Include="src\engine\components\Components.h" />
+    <ClCompile Include="src\engine\components\CTileMap.cpp" />
     <ClInclude Include="src\engine\EntityManager.h" />
     <ClInclude Include="src\engine\GameEngine.h" />
     <ClInclude Include="src\engine\Entity.h" />
@@ -213,6 +214,7 @@
     <Image Include="assets\textures\column_top.png" />
     <Image Include="assets\textures\office_floor.png" />
     <Image Include="assets\textures\office_tilemap.png" />
+    <Image Include="assets\textures\office_tilemap_complete.png" />
     <Image Include="assets\textures\plant_1.png" />
     <Image Include="assets\textures\plant_2.png" />
     <Image Include="assets\textures\plant_3.png" />
@@ -224,6 +226,10 @@
     <Image Include="assets\textures\wall_up_corner.png" />
     <Image Include="assets\textures\wall_up.png" />
     <Image Include="assets\textures\you_front.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="assets\config\menu_scene.yaml" />
+    <None Include="assets\config\office_start_scene.yaml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -1,9 +1,11 @@
 #pragma once
 #include <SFML/System.hpp>
 #include "engine/Scene.h"
+#include "engine/SceneBuilder.h"
 #include "commands/CommandRunner.h";
 
 class Scene_Office : public Scene {
+	SceneBuilder m_sceneBuilder;
 
 	void init(const std::string& config, const std::string& script);
 	void sMovement();
