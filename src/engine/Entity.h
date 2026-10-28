@@ -25,7 +25,8 @@ public:
     ~Entity();
 
     size_t id() const;
-    std::string tag() const;
+    const std::string& name() const;
+    const std::string& tag() const;
     bool isActive() const;
     void destroy();
 

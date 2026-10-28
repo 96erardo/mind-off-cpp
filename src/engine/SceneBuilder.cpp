@@ -3,7 +3,7 @@
 #include "menu/scripts/MenuScript.h"
 #include "office/scripts/OfficeScript.h"
 
-SceneBuilder::SceneBuilder(const std::string& sceneFile, GameEngine* game, EntityManager* entityManager, Assets& assetsManager): m_game(game), m_entityManager(entityManager), m_assetsManager(assetsManager) {
+SceneBuilder::SceneBuilder(const std::string& sceneFile, GameEngine* game, Scene* scene): m_game(game), m_scene(scene) {
 	m_config = YAML::LoadFile(sceneFile);
 
 	build();
@@ -11,9 +11,9 @@ SceneBuilder::SceneBuilder(const std::string& sceneFile, GameEngine* game, Entit
 
 void SceneBuilder::build() {
 	for (const YAML::Node& e : m_config["entities"]) {
-		Entity* entity = m_entityManager->addEntity(
-			e["name"].as<std::string>(),
-			e["tag"].as<std::string>()
+		Entity* entity = m_scene->addEntity(
+			e["tag"].as<std::string>(),
+			e["name"].as<std::string>()
 		);
 
 		std::cout << e["name"].as<std::string>() << " " << e["tag"].as<std::string>() << std::endl;
@@ -30,15 +30,15 @@ void SceneBuilder::build() {
 		if (e["text"].IsDefined()) {
 			const YAML::Node text = e["text"];
 			
-			auto component = entity->addComponent<CText2>(
-				*m_assetsManager.getFont(text["font"].as<std::string>())
+			auto component = entity->addComponent<CText>(
+				*m_game->assets().getFont(text["font"].as<std::string>())
 			);
 
-			entity->getComponent<CText2>().setPosition(sf::Vector2f(text["position"][0].as<float>(), text["position"][1].as<float>()));
-			entity->getComponent<CText2>().setCharacterSize(text["size"].as<int>());
-			entity->getComponent<CText2>().setString(text["value"].as<std::string>());
+			entity->getComponent<CText>().setPosition(sf::Vector2f(text["position"][0].as<float>(), text["position"][1].as<float>()));
+			entity->getComponent<CText>().setCharacterSize(text["size"].as<int>());
+			entity->getComponent<CText>().setString(text["value"].as<std::string>());
 			
-			entity->getComponent<CText2>().setFillColor(
+			entity->getComponent<CText>().setFillColor(
 				sf::Color(
 					text["color"][0].as<std::uint8_t>(),
 					text["color"][1].as<std::uint8_t>(),
@@ -46,13 +46,6 @@ void SceneBuilder::build() {
 					text["color"][3].as<std::uint8_t>()
 				)
 			);
-		}
-		if (e["script"].IsDefined()) {
-			const std::string name = e["script"]["name"].as<std::string>();
-
-			if (name == "MenuScript") {
-				entity->addComponent<MenuScript>(m_game);
-			}
 		}
 		if (e["tile_layer"].IsDefined()) {
 			const std::string texName = e["tile_layer"]["texture"].as<std::string>();
@@ -80,10 +73,26 @@ void SceneBuilder::build() {
 		}
 
 		std::string parentName = e["parent"].IsDefined() ? e["parent"].as<std::string>() : "Root";
-		Entity* children = m_entityManager->find(e["name"].as<std::string>());
-		Entity* parent = m_entityManager->find(parentName);
+		Entity* children = m_scene->getEntity(e["name"].as<std::string>());
+		Entity* parent = m_scene->getEntity(parentName);
 
 		children->setParent(parent);
 		parent->addChildren(children);
+	}
+
+	for (const YAML::Node& e : m_config["entities"]) {
+		if (e["script"].IsDefined()) {
+			Entity* entity = m_scene->getEntity(e["name"].as<std::string>());
+			const std::string name = e["script"]["name"].as<std::string>();
+
+			if (name == "MenuScript") {
+				entity->addComponent<MenuScript>(m_game);
+			}
+			else if (name == "OfficeScript") {
+				const std::string commands = e["script"]["params"][0].as<std::string>();
+
+				entity->addComponent<OfficeScript>(m_game, m_scene, commands);
+			}
+		}
 	}
 }

@@ -5,8 +5,6 @@
 
 class OfficeScript : public CScript {
 	CommandRunner m_commandRunner;
-	
-	void init(const std::string& commands);
 public:
 	OfficeScript(
 		GameEngine* g,

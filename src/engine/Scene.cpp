@@ -1,6 +1,10 @@
 #include "Scene.h"
 
-Entity* Scene::getObject(const std::string& name) {
+Entity* Scene::addEntity(const std::string& tag, const std::string& name) {
+	return m_entities.addEntity(tag, name);
+}
+
+Entity* Scene::getEntity(const std::string& name) {
 	return m_entities.find(name);
 }
 

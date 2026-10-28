@@ -31,7 +31,7 @@ void CommandRunner::init(const std::string& config) {
 
 			m_commands.push_back(
 				std::make_unique<MoveCommand>(
-					m_scene->getObject(name),
+					m_scene->getEntity(name),
 					Direction{ dir },
 					amount
 				)

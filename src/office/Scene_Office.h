@@ -7,7 +7,7 @@
 class Scene_Office : public Scene {
 	SceneBuilder m_sceneBuilder;
 
-	void init(const std::string& config, const std::string& script);
+	void init();
 	void sMovement();
 	void sUpdate(float dt);
 	void sRender(sf::RenderTarget& target) override;
@@ -17,8 +17,7 @@ class Scene_Office : public Scene {
 public:
 	Scene_Office(
 		GameEngine* game, 
-		const std::string& config,
-		const std::string& script
+		const std::string& specFile
 	);
 	
 	void update(float dt) override;

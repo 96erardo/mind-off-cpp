@@ -2,7 +2,6 @@
 #include <optional>
 #include <SFML/Graphics.hpp>
 #include "engine/graphics/Animation.h"
-#include "engine/graphics/Text.h"
 
 class GameEngine;
 
@@ -32,32 +31,22 @@ public:
 };
 
 class CDrawable : public Component, public sf::Drawable, public sf::Transformable {
+public:
+    virtual ~CDrawable() = default;
 };
 
-class CText2 : public CDrawable {
+class CText : public CDrawable {
 private:
     sf::Text m_text;
 
 public:
-    CText2(const sf::Font& font) : m_text(font) {};
+    CText(const sf::Font& font) : m_text(font) {};
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);
     void setCharacterSize(unsigned int size);
     void setString(const sf::String& string);
     void setFillColor(const sf::Color& color);
-};
-
-class CText : public Component {
-private:
-    Text m_text;
-
-public:
-
-    CText() : m_text(sf::Font()) {};
-    CText(const sf::Font& font) : m_text(font) {}
-
-    sf::Text& text() { return m_text.text; }
 };
 
 class CScript : public Component {
@@ -75,7 +64,7 @@ protected:
     GameEngine* game() const { return m_game; }
 };
 
-class CTileMap : public Component, public sf::Drawable, public sf::Transformable {
+class CTileMap : public CDrawable {
 public:
     CTileMap() {};
 
@@ -88,59 +77,10 @@ private:
     virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
 };
 
-class CGravity : public Component {
-public:
-    float value = 0;
-
-    CGravity() {};
-    CGravity(float v) : value(v) {};
-};
-
-class CLifespan : public Component {
-public:
-    size_t value = 0;
-
-    CLifespan() {};
-    CLifespan(size_t v) : value(v) {};
-};
-
-class CBoundingBox : public Component {
-public:
-    sf::Vector2u        size = { 0,0 };
-    sf::Vector2u        halfSize = { 0,0 };
-    bool                active = true;
-    float               angle = 0;
-    std::vector<int>    height;
-    std::vector<int>    width;
-
-    CBoundingBox() {};
-    CBoundingBox(float x, float y) :
-        size(x, y),
-        halfSize(x / 2, y / 2) {
-    };
-};
-
-class CInput : public Component {
-public:
-    bool left = false;
-    bool right = false;
-    bool jump = false;
-
-    CInput() {};
-};
-
 class CAnimation : public Component {
 public:
     Animation animation;
 
     CAnimation() : animation(Animation(sf::Texture())) {};
     CAnimation(Animation& a) : animation(a) {};
-};
-
-class CState : public Component {
-public:
-    std::string state = "none";
-
-    CState() {}
-    CState(const std::string& s) : state(s) {};
 };

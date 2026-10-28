@@ -4,12 +4,12 @@
 #include "Assets.h"
 
 class GameEngine;
+class Scene;
 
 class SceneBuilder {
 	YAML::Node     m_config;
-	EntityManager* m_entityManager;
 	GameEngine*    m_game;
-	Assets         m_assetsManager;
+	Scene*         m_scene;
 
 	void build();
 
@@ -17,7 +17,6 @@ public:
 	SceneBuilder(
 		const std::string& sceneFile,
 		GameEngine*    game,
-		EntityManager* entityManager, 
-		Assets& assetsManager
+		Scene* scene
 	);
 };

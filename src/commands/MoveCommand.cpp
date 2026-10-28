@@ -2,7 +2,9 @@
 
 MoveCommand::MoveCommand(Entity* e, Direction d, int u) : m_entity(e), m_units(u), m_dir(d) {
 	m_move = getMoveVector(d);
-	m_dest = e->getComponent<CTransform>().pos + (m_move * static_cast<float>(u) * 16.0f);
+	if (e->hasComponent<CTransform>()) {
+		m_dest = e->getComponent<CTransform>().pos + (m_move * static_cast<float>(u) * 16.0f);
+	}
 }
 
 void MoveCommand::start() {
@@ -12,6 +14,10 @@ void MoveCommand::start() {
 CommandStatus MoveCommand::update(float dt) {
 	float speed = 40.0f;
 	int unit = 16;
+
+	if (!m_entity->hasComponent<CTransform>()) {
+		return CommandStatus::Finished;
+	}
 
 	auto& transform = m_entity->getComponent<CTransform>();
 

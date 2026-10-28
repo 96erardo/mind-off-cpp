@@ -1,18 +1,17 @@
 #include "Scene_Menu.h"
 #include "engine/GameEngine.h"
-#include "scripts/MenuScript.h"
 
-Scene_Menu::Scene_Menu(GameEngine* g, const std::string& assets): m_sceneBuilder(assets, g, &m_entities, g->assets()) {
+Scene_Menu::Scene_Menu(GameEngine* g, const std::string& specFile): m_sceneBuilder(specFile, g, this) {
 	m_game = g;
 
-	init(assets);
+	init();
 }
 
 void Scene_Menu::doAction(const Action& action) {
 	set(action.name(), action.type() == "START");
 };
 
-void Scene_Menu::init(const std::string& assets) {
+void Scene_Menu::init() {
 	registerBinding(sf::Keyboard::Key::Enter, "Enter");
 	registerBinding(sf::Keyboard::Key::Space, "Enter");
 
@@ -21,8 +20,8 @@ void Scene_Menu::init(const std::string& assets) {
 
 void Scene_Menu::sUpdate(float dt) {
 	for (auto& entity : m_entities.getEntities()) {
-		if (entity->hasComponent<MenuScript>()) {
-			entity->getComponent<MenuScript>().update(dt);
+		if (entity->hasComponent<CScript>()) {
+			entity->getComponent<CScript>().update(dt);
 		}
 	}
 }

@@ -1,6 +1,12 @@
 entities:
   - name: "Root"
     tag: "System"
+    script:
+      name: "OfficeScript"
+      params:
+        - "assets/config/first_scene.script.txt"
+  - name: "Carlos"
+    tag: "Character"
   - name: "OfficeLayer"
     tag: "TileMap"
     transform:

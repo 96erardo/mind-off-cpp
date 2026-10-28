@@ -26,13 +26,13 @@ void EntityManager::update() {
 
 Entity* EntityManager::find(const std::string& name) {
     for (auto& e : m_entities) {
-        if (e->tag() == name) {
+        if (e->name() == name) {
             return e.get();
         }
     }
 
     for (auto& e : m_toAdd) {
-        if (e->tag() == name) {
+        if (e->name() == name) {
             return e.get();
         }
     }

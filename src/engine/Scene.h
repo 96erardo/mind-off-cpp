@@ -31,7 +31,8 @@ public:
 
     const Bindings& getBindings() const;
 
-    Entity* getObject(const std::string& name);
+    Entity* addEntity(const std::string& tag, const std::string& name);
+    Entity* getEntity(const std::string& name);
 
     void set(const std::string& action, bool value);
     bool has(const std::string& action);
