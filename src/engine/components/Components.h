@@ -33,6 +33,10 @@ public:
 class CDrawable : public Component, public sf::Drawable, public sf::Transformable {
 public:
     virtual ~CDrawable() = default;
+    
+    virtual void setPosition(const sf::Vector2f& position) {
+        sf::Transformable::setPosition(position);
+    }
 };
 
 class CText : public CDrawable {
@@ -49,19 +53,15 @@ public:
     void setFillColor(const sf::Color& color);
 };
 
-class CScript : public Component {
-protected:
-    GameEngine* m_game = nullptr;
-
+class CSprite : public CDrawable {
+private:
+    sf::Sprite m_sprite;
 public:
-    explicit CScript(GameEngine* g) : m_game(g) {}
+    CSprite(const sf::Texture& texture, const sf::IntRect& rect);
 
-    virtual ~CScript() = default;
 
-    virtual void update(float dt) = 0;
-
-protected:
-    GameEngine* game() const { return m_game; }
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+    void setPosition(const sf::Vector2f& position);
 };
 
 class CTileMap : public CDrawable {
@@ -75,6 +75,21 @@ private:
     sf::VertexArray m_vertices;
 
     virtual void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+};
+
+class CScript : public Component {
+protected:
+    GameEngine* m_game = nullptr;
+
+public:
+    explicit CScript(GameEngine* g) : m_game(g) {}
+
+    virtual ~CScript() = default;
+
+    virtual void update(float dt) = 0;
+
+protected:
+    GameEngine* game() const { return m_game; }
 };
 
 class CAnimation : public Component {

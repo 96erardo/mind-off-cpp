@@ -47,6 +47,24 @@ void SceneBuilder::build() {
 				)
 			);
 		}
+		if (e["sprite"].IsDefined()) {
+			const std::string texName = e["sprite"]["texture"].as<std::string>();
+			
+			sf::Vector2i position{
+				e["sprite"]["config"]["x"].as<int>(),
+				e["sprite"]["config"]["y"].as<int>()
+			};
+
+			sf::Vector2i rect{
+				e["sprite"]["config"]["width"].as<int>(),
+				e["sprite"]["config"]["height"].as<int>()
+			};
+
+			entity->addComponent<CSprite>(
+				*m_game->assets().getTexture(texName),
+				sf::IntRect(position, rect)
+			);
+		}
 		if (e["tile_layer"].IsDefined()) {
 			const std::string texName = e["tile_layer"]["texture"].as<std::string>();
 			std::shared_ptr<sf::Texture> texture = m_game->assets().getTexture(texName);

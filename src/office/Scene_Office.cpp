@@ -42,8 +42,8 @@ void Scene_Office::sUpdate(float dt) {
 
 void Scene_Office::sMovement() {
     for (auto& entity : m_entities.getEntities()) {
-        if (entity->hasComponent<CDrawable>()) {
-            if (entity->hasComponent<CTransform>()) {
+        if (entity->hasComponent<CTransform>()) {
+            if (entity->hasComponent<CDrawable>()) {
                 entity->getComponent<CDrawable>().setPosition(
                     entity->getComponent<CTransform>().pos
                 );
