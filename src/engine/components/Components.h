@@ -1,4 +1,5 @@
 #pragma once
+#include <map>
 #include <optional>
 #include <SFML/Graphics.hpp>
 #include "engine/graphics/Animation.h"
@@ -59,6 +60,27 @@ private:
 public:
     CSprite(const sf::Texture& texture, const sf::IntRect& rect);
 
+
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+    void setPosition(const sf::Vector2f& position);
+};
+
+typedef std::map<std::string, std::vector<int>> AnimMap;
+
+class CAnimSprite : public CDrawable {
+private:
+    sf::Sprite  m_sprite;
+    sf::IntRect m_currentRect;
+    std::string m_currentAnim;
+    AnimMap     m_animations;
+    int         m_gridSize;
+    int         m_cols;
+    int         m_rows;
+
+public:
+    CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows);
+
+    void addFrameToAnimation(const std::string& name, int item);
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);

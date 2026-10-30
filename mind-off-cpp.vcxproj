@@ -156,6 +156,7 @@
     <ClCompile Include="src\commands\WaitCommand.cpp" />
     <ClCompile Include="src\engine\Action.cpp" />
     <ClCompile Include="src\engine\Assets.cpp" />
+    <ClCompile Include="src\engine\components\CAnimSprite.cpp" />
     <ClCompile Include="src\engine\components\CSprite.cpp" />
     <ClCompile Include="src\engine\components\CText.cpp" />
     <ClCompile Include="src\engine\Entity.cpp" />
