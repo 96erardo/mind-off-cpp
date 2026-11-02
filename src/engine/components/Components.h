@@ -80,7 +80,7 @@ private:
 public:
     CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows);
 
-    void addFrameToAnimation(const std::string& name, int item);
+    void addAnimation(const std::string& name, std::vector<int>&& frames);
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);

@@ -16,11 +16,6 @@ void CAnimSprite::setPosition(const sf::Vector2f& position) {
 	m_sprite.setPosition(position);
 }
 
-void CAnimSprite::addFrameToAnimation(const std::string& name, int item) {
-	if (m_animations.find(name) == m_animations.end()) {
-		m_animations.insert_or_assign(name, std::vector<int>{ item });
-	}
-	else {
-		m_animations.at(name).push_back(item);
-	}
+void CAnimSprite::addAnimation(const std::string& name, std::vector<int>&& frames) {
+	m_animations.insert_or_assign(name, std::move(frames));
 }

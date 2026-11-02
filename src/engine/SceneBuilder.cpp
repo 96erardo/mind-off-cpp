@@ -1,3 +1,4 @@
+#include <utility>
 #include "SceneBuilder.h"
 #include "GameEngine.h"
 #include "menu/scripts/MenuScript.h"
@@ -64,6 +65,26 @@ void SceneBuilder::build() {
 				*m_game->assets().getTexture(texName),
 				sf::IntRect(position, rect)
 			);
+		}
+		if (e["animated_sprite"].IsDefined()) {
+			const std::string texName = e["animated_sprite"]["texture"].as<std::string>();
+
+			auto component = entity->addComponent<CAnimSprite>(
+				*m_game->assets().getTexture(texName),
+				e["animated_sprite"]["gridSize"].as<int>(),
+				e["animated_sprite"]["columns"].as<int>(),
+				e["animated_sprite"]["rows"].as<int>()
+			);
+
+			for (const auto& animation : e["animated_sprite"]["animations"]) {
+				std::string name = animation.first.as<std::string>();
+				std::vector<int> frames = animation.second.as<std::vector<int>>();
+				
+				component.addAnimation(
+					name,
+					std::move(frames)
+				);
+			}
 		}
 		if (e["tile_layer"].IsDefined()) {
 			const std::string texName = e["tile_layer"]["texture"].as<std::string>();
