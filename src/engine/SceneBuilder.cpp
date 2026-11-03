@@ -68,23 +68,23 @@ void SceneBuilder::build() {
 		}
 		if (e["animated_sprite"].IsDefined()) {
 			const std::string texName = e["animated_sprite"]["texture"].as<std::string>();
+			AnimMap animations;
+
+			for (const auto& animation : e["animated_sprite"]["animations"]) {				
+				animations.insert_or_assign(
+					animation.first.as<std::string>(),
+					animation.second.as<std::vector<int>>()
+				);
+			}
 
 			auto component = entity->addComponent<CAnimSprite>(
 				*m_game->assets().getTexture(texName),
 				e["animated_sprite"]["gridSize"].as<int>(),
 				e["animated_sprite"]["columns"].as<int>(),
-				e["animated_sprite"]["rows"].as<int>()
+				e["animated_sprite"]["rows"].as<int>(),
+				e["animated_sprite"]["duration"].as<int>(),
+				animations
 			);
-
-			for (const auto& animation : e["animated_sprite"]["animations"]) {
-				std::string name = animation.first.as<std::string>();
-				std::vector<int> frames = animation.second.as<std::vector<int>>();
-				
-				component.addAnimation(
-					name,
-					std::move(frames)
-				);
-			}
 		}
 		if (e["tile_layer"].IsDefined()) {
 			const std::string texName = e["tile_layer"]["texture"].as<std::string>();

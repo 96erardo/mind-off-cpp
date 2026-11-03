@@ -73,17 +73,26 @@ private:
     sf::IntRect m_currentRect;
     std::string m_currentAnim;
     AnimMap     m_animations;
+    size_t      m_duration;
     int         m_gridSize;
     int         m_cols;
     int         m_rows;
 
+    sf::IntRect calcFrameRect (int index) const;
+
 public:
     CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows);
 
-    void addAnimation(const std::string& name, std::vector<int>&& frames);
+    CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows, size_t duration);
+
+    CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows, size_t duration, const AnimMap m_animations);
+
+    void setPosition(const sf::Vector2f& position);
+
+    void setAnimation(const std::string& name, std::vector<int>&& frames);
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
-    void setPosition(const sf::Vector2f& position);
+
 };
 
 class CTileMap : public CDrawable {
