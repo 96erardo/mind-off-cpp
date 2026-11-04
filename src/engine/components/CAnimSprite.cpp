@@ -1,22 +1,5 @@
 #include "Components.h"
 
-CAnimSprite::CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows) :
-	m_sprite(texture),
-	m_gridSize(gridSize),
-	m_cols(cols),
-	m_rows(rows) {
-
-}
-
-CAnimSprite::CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows, size_t duration) :
-	m_sprite(texture),
-	m_gridSize(gridSize),
-	m_cols(cols),
-	m_rows(rows),
-	m_duration(duration) {
-
-}
-
 CAnimSprite::CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows, size_t duration, const AnimMap animations) :
 	m_sprite(texture),
 	m_gridSize(gridSize),
@@ -28,6 +11,42 @@ CAnimSprite::CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int
 	m_currentAnim = m_animations.begin()->first;
 	m_currentRect = calcFrameRect(m_animations.begin()->second[0]);
 	m_sprite.setTextureRect(m_currentRect);
+}
+
+void CAnimSprite::start(const std::string& name) {
+	if (m_running == false || m_currentAnim != name) {
+		m_currentAnim = name;
+		m_currentRect = calcFrameRect(m_animations.at(name)[0]);
+		m_sprite.setTextureRect(m_currentRect);
+
+		m_frameCount = 0;
+		m_animIndex = 0;
+		m_running = true;
+	}
+}
+
+void CAnimSprite::stop() {
+	m_currentRect = calcFrameRect(m_animations.at(m_currentAnim)[0]);
+	m_sprite.setTextureRect(m_currentRect);
+
+	m_frameCount = 0;
+	m_animIndex = 0;
+	m_running = false;
+}
+
+void CAnimSprite::update() {
+	if (m_running) {
+		m_frameCount++;
+
+		if (m_frameCount == m_duration) {
+			auto& indexes = m_animations.at(m_currentAnim);
+
+			m_animIndex = (m_animIndex + 1) % indexes.size();
+			m_currentRect = calcFrameRect(indexes[m_animIndex]);
+			m_sprite.setTextureRect(m_currentRect);
+			m_frameCount = 0;
+		}
+	}
 }
 
 sf::IntRect CAnimSprite::calcFrameRect(int index) const {

@@ -52,6 +52,14 @@ void Scene_Office::sMovement() {
     }
 }
 
+void Scene_Office::sAnimation() {
+    for (auto& entity : m_entities.getEntities()) {
+        if (entity->hasComponent<CAnimSprite>()) {
+            entity->getComponent<CAnimSprite>().update();
+        }
+    }
+}
+
 void Scene_Office::sRender(sf::RenderTarget& target) {
     target.clear(sf::Color::White);
 
@@ -67,6 +75,7 @@ void Scene_Office::update(float dt) {
     
     sUpdate(dt);
     sMovement();
+    sAnimation();
 }
 
 void Scene_Office::render(sf::RenderTarget& target) {

@@ -82,7 +82,7 @@ void SceneBuilder::build() {
 				e["animated_sprite"]["gridSize"].as<int>(),
 				e["animated_sprite"]["columns"].as<int>(),
 				e["animated_sprite"]["rows"].as<int>(),
-				e["animated_sprite"]["duration"].as<int>(),
+				e["animated_sprite"]["duration"].as<size_t>(),
 				animations
 			);
 		}

@@ -8,8 +8,9 @@ class Scene_Office : public Scene {
 	SceneBuilder m_sceneBuilder;
 
 	void init();
-	void sMovement();
 	void sUpdate(float dt);
+	void sMovement();
+	void sAnimation();
 	void sRender(sf::RenderTarget& target) override;
 
 	sf::Vector2f gridToMidPixel(Entity* entity, float gridX, float gridY);

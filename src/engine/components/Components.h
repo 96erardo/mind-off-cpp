@@ -72,20 +72,25 @@ private:
     sf::Sprite  m_sprite;
     sf::IntRect m_currentRect;
     std::string m_currentAnim;
+    int         m_animIndex = 0;
     AnimMap     m_animations;
     size_t      m_duration;
+    size_t      m_frameCount = 0;
     int         m_gridSize;
     int         m_cols;
     int         m_rows;
+    bool        m_running = false;
 
     sf::IntRect calcFrameRect (int index) const;
 
 public:
-    CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows);
-
-    CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows, size_t duration);
-
     CAnimSprite(const sf::Texture& texture, int gridSize, int cols, int rows, size_t duration, const AnimMap m_animations);
+
+    void start(const std::string& name);
+
+    void stop();
+
+    void update();
 
     void setPosition(const sf::Vector2f& position);
 

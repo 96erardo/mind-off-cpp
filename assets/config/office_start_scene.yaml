@@ -39,9 +39,9 @@ entities:
       gridSize: 32
       columns: 4
       rows: 4
-      duration: 100
+      duration: 10
       animations:
         down:  [0,1,2,3]
         left:  [4,5,6,7]
         up:    [8,9,10,11]
-        right: [12,13,14,15]
+        right: [15,14,13,12]

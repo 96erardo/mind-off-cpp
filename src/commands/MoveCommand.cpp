@@ -20,8 +20,10 @@ CommandStatus MoveCommand::update(float dt) {
 	}
 
 	auto& transform = m_entity->getComponent<CTransform>();
+	auto& sprite = m_entity->getComponent<CAnimSprite>();
 
 	if (m_dir == Direction::UP) {
+		sprite.start("up");
 
 		transform.pos.y = std::max(
 			transform.pos.y - (speed * dt),
@@ -29,25 +31,37 @@ CommandStatus MoveCommand::update(float dt) {
 		);
 	}
 	else if (m_dir == Direction::RIGHT) {
+		sprite.start("right");
+
 		transform.pos.x = std::min(
 			transform.pos.x + (speed * dt),
 			m_dest.x
 		);
 	}
 	else if (m_dir == Direction::DOWN) {
+		sprite.start("down");
+
 		transform.pos.y = std::min(
 			transform.pos.y + (speed * dt),
 			m_dest.y
 		);
 	}
 	else {
+		sprite.start("left");
+
 		transform.pos.x = std::max(
 			transform.pos.x - (speed * dt),
 			m_dest.x
 		);
 	}
 
-	return transform.pos == m_dest ? CommandStatus::Finished : CommandStatus::Running;
+	if (transform.pos != m_dest) {
+		return CommandStatus::Running;
+	}
+
+	sprite.stop();
+
+	return CommandStatus::Finished;
 }
 
 sf::Vector2f MoveCommand::getMoveVector(Direction direction) {
