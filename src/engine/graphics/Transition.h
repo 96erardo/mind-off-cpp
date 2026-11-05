@@ -9,7 +9,8 @@ class Transition {
 		Finished
 	};
 
-	Status            m_status = Transition::Status::Idle;
+	Status m_status = Transition::Status::Idle;
+
 protected:
 	sf::RenderTexture m_firstFrame;
 	sf::RenderTexture m_lastFrame;

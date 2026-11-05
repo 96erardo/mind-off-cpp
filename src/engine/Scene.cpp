@@ -1,7 +1,7 @@
 #include "Scene.h"
 
-Entity* Scene::addEntity(const std::string& tag, const std::string& name) {
-	return m_entities.addEntity(tag, name);
+Entity* Scene::addEntity(const std::string& tag, const std::string& name, bool immediately) {
+	return m_entities.addEntity(tag, name, immediately);
 }
 
 Entity* Scene::getEntity(const std::string& name) {

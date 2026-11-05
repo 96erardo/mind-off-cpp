@@ -14,7 +14,8 @@ void SceneBuilder::build() {
 	for (const YAML::Node& e : m_config["entities"]) {
 		Entity* entity = m_scene->addEntity(
 			e["tag"].as<std::string>(),
-			e["name"].as<std::string>()
+			e["name"].as<std::string>(),
+			true
 		);
 
 		std::cout << e["name"].as<std::string>() << " " << e["tag"].as<std::string>() << std::endl;
@@ -65,6 +66,10 @@ void SceneBuilder::build() {
 				*m_game->assets().getTexture(texName),
 				sf::IntRect(position, rect)
 			);
+
+			if (entity->hasComponent<CTransform>()) {
+				entity->getComponent<CSprite>().setPosition(entity->getComponent<CTransform>().pos);
+			}
 		}
 		if (e["animated_sprite"].IsDefined()) {
 			const std::string texName = e["animated_sprite"]["texture"].as<std::string>();
@@ -85,6 +90,10 @@ void SceneBuilder::build() {
 				e["animated_sprite"]["duration"].as<size_t>(),
 				animations
 			);
+
+			if (entity->hasComponent<CTransform>()) {
+				entity->getComponent<CAnimSprite>().setPosition(entity->getComponent<CTransform>().pos);
+			}
 		}
 		if (e["tile_layer"].IsDefined()) {
 			const std::string texName = e["tile_layer"]["texture"].as<std::string>();

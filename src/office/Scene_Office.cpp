@@ -17,7 +17,7 @@ void Scene_Office::doAction(const Action& action) {
 };
 
 void Scene_Office::init () {
-    update(0.0f);
+
 }
 
 sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, float gridX, float gridY) {

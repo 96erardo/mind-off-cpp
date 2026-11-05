@@ -31,6 +31,34 @@ void GameEngine::init(const sf::Vector2i& size, const std::string& configPath) {
     loadAssets(configPath);
 }
 
+void GameEngine::changeScene(const std::string& sceneName, Scene* scene, Transition* transition) {
+    auto currentScene = m_scenes.find(m_currentScene);
+
+    if (transition) {
+        m_transition = transition;
+        m_pendingScene = scene;
+        m_pendingSceneName = sceneName;
+
+        m_transition->init(
+            m_window,
+            currentScene != m_scenes.end() ? currentScene->second : nullptr,
+            m_pendingScene
+        );
+
+        m_transition->start();
+
+        return;
+    }
+
+    if (currentScene != m_scenes.end()) {
+        delete currentScene->second;
+        m_scenes.erase(currentScene);
+    }
+
+    m_currentScene = sceneName;
+    m_scenes.insert_or_assign(sceneName, scene);
+}
+
 void GameEngine::update(float dt) {    
     sUserInput();
     
@@ -85,34 +113,6 @@ void GameEngine::run() {
 
 void GameEngine::quit() {
     m_running = false;
-}
-
-void GameEngine::changeScene(const std::string& sceneName, Scene* scene, Transition* transition) {
-    auto currentScene = m_scenes.find(m_currentScene);
-
-    if (transition) {
-        m_transition = transition;
-        m_pendingScene = scene;
-        m_pendingSceneName = sceneName;
-        
-        m_transition->init(
-            m_window, 
-            currentScene != m_scenes.end() ? currentScene->second : nullptr,
-            m_pendingScene
-        );
-        
-        m_transition->start();
-
-        return;
-    }
-
-    if (currentScene != m_scenes.end()) {
-        delete currentScene->second;
-        m_scenes.erase(currentScene);
-    }
-
-    m_currentScene = sceneName;
-    m_scenes.insert_or_assign(sceneName, scene);
 }
 
 Scene* GameEngine::currentScene() {

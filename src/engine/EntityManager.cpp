@@ -40,20 +40,30 @@ Entity* EntityManager::find(const std::string& name) {
     throw "Entity not found";
 }
 
-Entity* EntityManager::addEntity(const std::string& tag) {
+Entity* EntityManager::addEntity(const std::string& tag, bool immediate) {
     std::unique_ptr<Entity> entity = std::make_unique<Entity>(m_lastId++, tag);
     Entity* e = entity.get();
 
-    m_toAdd.push_back(std::move(entity));
+    if (immediate) {
+        m_entities.push_back(std::move(entity));
+    }
+    else {
+        m_toAdd.push_back(std::move(entity));
+    }
 
     return e;
 }
 
-Entity* EntityManager::addEntity(const std::string& tag, const std::string& name) {
+Entity* EntityManager::addEntity(const std::string& tag, const std::string& name, bool immediate) {
     std::unique_ptr<Entity> entity = std::make_unique<Entity>(m_lastId++, tag, name);
     Entity* e = entity.get();
 
-    m_toAdd.push_back(std::move(entity));
+    if (immediate) {
+        m_entities.push_back(std::move(entity));
+    }
+    else {
+        m_toAdd.push_back(std::move(entity));
+    }
 
     return e;
 }

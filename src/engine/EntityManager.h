@@ -20,9 +20,9 @@ public:
 
     Entity* find (const std::string& name);
 
-    Entity* addEntity(const std::string& tag);
+    Entity* addEntity(const std::string& tag, bool immediate = false);
 
-    Entity* addEntity(const std::string& tag, const std::string& name);
+    Entity* addEntity(const std::string& tag, const std::string& name, bool immediate = false);
 
     EntityVec& getEntities();
 };

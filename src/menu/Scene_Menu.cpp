@@ -14,8 +14,6 @@ void Scene_Menu::doAction(const Action& action) {
 void Scene_Menu::init() {
 	registerBinding(sf::Keyboard::Key::Enter, "Enter");
 	registerBinding(sf::Keyboard::Key::Space, "Enter");
-
-	m_entities.update();
 }
 
 void Scene_Menu::sUpdate(float dt) {
