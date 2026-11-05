@@ -2,3 +2,4 @@ Font       Dogica        assets/fonts/dogica.ttf
 Font       DogicaBold    assets/fonts/dogica.ttf
 Texture    Character_2   assets/textures/character_2.png
 Texture    OfficeTileMap assets/textures/office_tilemap_complete.png
+Texture    OfficeItems   assets/textures/office_items.png

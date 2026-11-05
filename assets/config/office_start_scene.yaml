@@ -16,19 +16,211 @@ entities:
       width: 20
       height: 12
       tiles: [
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+        1,1,1,2,3,1,1,1,1,1,1,1,1,1,1,2,3,1,1,1,
+        5,5,5,4,4,5,5,5,5,5,5,5,5,5,5,4,4,5,5,5,
+        6,6,6,4,4,6,6,6,6,6,6,6,6,6,6,4,4,6,6,6,
+        0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,
+        0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,
+        0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,
+        0,0,0,4,4,0,0,0,0,0,0,0,0,0,0,4,4,0,0,0,
+        0,0,0,7,7,0,0,0,0,0,0,0,0,0,0,7,7,0,0,0,
+        0,0,0,8,8,0,0,0,0,0,0,0,0,0,0,8,8,0,0,0,
+        0,0,0,9,9,0,0,0,0,0,0,0,0,0,0,9,9,0,0,0,
+        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+        0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
       ]
+  - name: "Table"
+    tag: "Item"
+    transform:
+      position: [5.0, 35.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 176
+        y: 0
+        width: 48
+        height: 64
+  - name: "Table"
+    tag: "Item"
+    transform:
+      position: [5.0, 90.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 176
+        y: 0
+        width: 48
+        height: 64
+  - name: "Table"
+    tag: "Item"
+    transform:
+      position: [196.0, 35.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 176
+        y: 0
+        width: 48
+        height: 64
+  - name: "Table"
+    tag: "Item"
+    transform:
+      position: [196.0, 90.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 176
+        y: 0
+        width: 48
+        height: 64
+  - name: "PC"
+    tag: "Item"
+    transform:
+      position: [12.0, 48.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 112
+        y: 80
+        width: 32
+        height: 32
+  - name: "PC"
+    tag: "Item"
+    transform:
+      position: [12.0, 103.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 112
+        y: 80
+        width: 32
+        height: 32
+  - name: "PC"
+    tag: "Item"
+    transform:
+      position: [202.0, 48.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 112
+        y: 80
+        width: 32
+        height: 32
+  - name: "PC"
+    tag: "Item"
+    transform:
+      position: [202.0, 103.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 112
+        y: 80
+        width: 32
+        height: 32
+  - name: "Pong"
+    tag: "Item"
+    transform:
+      position: [78.0, 60.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 0
+        y: 0
+        width: 64
+        height: 80
+  - name: "Chair"
+    tag: "Item"
+    transform:
+      position: [180.0, 35.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 0
+        y: 80
+        width: 16
+        height: 32
+  - name: "Chair"
+    tag: "Item"
+    transform:
+      position: [180.0, 50.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 0
+        y: 80
+        width: 16
+        height: 32
+  - name: "Door"
+    tag: "Item"
+    transform:
+      position: [70.0, 95.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 32
+        y: 80
+        width: 32
+        height: 64
+  - name: "Door"
+    tag: "Item"
+    transform:
+      position: [262.0, 95.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 32
+        y: 80
+        width: 32
+        height: 64
+  - name: "Plant"
+    tag: "Item"
+    transform:
+      position: [75.0, 30.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 80
+        y: 80
+        width: 32
+        height: 32
+  - name: "Plant"
+    tag: "Item"
+    transform:
+      position: [92.0, 32.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 80
+        y: 112
+        width: 32
+        height: 32
+  - name: "Plant"
+    tag: "Item"
+    transform:
+      position: [122.0, 32.0]
+      angle: 0
+    sprite:
+      texture: "OfficeItems"
+      config:
+        x: 112
+        y: 112
+        width: 32
+        height: 32
   - name: "Carlos"
     tag: "Character"
     transform:

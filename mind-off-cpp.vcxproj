@@ -205,24 +205,9 @@
     <Font Include="assets\fonts\dogicabold.ttf" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="assets\textures\carlos_front.png" />
-    <Image Include="assets\textures\column.png" />
-    <Image Include="assets\textures\column_base.png" />
-    <Image Include="assets\textures\column_top.png" />
-    <Image Include="assets\textures\office_floor.png" />
-    <Image Include="assets\textures\office_tilemap.png" />
+    <Image Include="assets\textures\character_2.png" />
+    <Image Include="assets\textures\office_items.png" />
     <Image Include="assets\textures\office_tilemap_complete.png" />
-    <Image Include="assets\textures\plant_1.png" />
-    <Image Include="assets\textures\plant_2.png" />
-    <Image Include="assets\textures\plant_3.png" />
-    <Image Include="assets\textures\table.png" />
-    <Image Include="assets\textures\table_horizontal.png" />
-    <Image Include="assets\textures\table_vertical.png" />
-    <Image Include="assets\textures\wall.png" />
-    <Image Include="assets\textures\wall_base.png" />
-    <Image Include="assets\textures\wall_up_corner.png" />
-    <Image Include="assets\textures\wall_up.png" />
-    <Image Include="assets\textures\you_front.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\config\menu_scene.yaml" />
