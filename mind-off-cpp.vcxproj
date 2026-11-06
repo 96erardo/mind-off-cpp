@@ -153,6 +153,7 @@
   <ItemGroup>
     <ClCompile Include="src\commands\CommandRunner.cpp" />
     <ClCompile Include="src\commands\MoveCommand.cpp" />
+    <ClCompile Include="src\commands\TurnCommand.cpp" />
     <ClCompile Include="src\commands\WaitCommand.cpp" />
     <ClCompile Include="src\engine\Action.cpp" />
     <ClCompile Include="src\engine\Assets.cpp" />
@@ -175,8 +176,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\commands\CommandRunner.h" />
+    <ClInclude Include="src\commands\Direction.h" />
     <ClInclude Include="src\commands\ICommand.h" />
     <ClInclude Include="src\commands\MoveCommand.h" />
+    <ClInclude Include="src\commands\TurnCommand.h" />
     <ClInclude Include="src\commands\WaitCommand.h" />
     <ClInclude Include="src\engine\Action.h" />
     <ClInclude Include="src\engine\Assets.h" />
@@ -197,7 +200,6 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\first_scene.script.txt" />
-    <Text Include="assets\config\first_scene.txt" />
     <Text Include="assets\config\globals.txt" />
   </ItemGroup>
   <ItemGroup>

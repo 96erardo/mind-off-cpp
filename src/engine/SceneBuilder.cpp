@@ -18,16 +18,27 @@ void SceneBuilder::build() {
 			true
 		);
 
-		std::cout << e["name"].as<std::string>() << " " << e["tag"].as<std::string>() << std::endl;
-
 		if (e["transform"].IsDefined()) {
 			const YAML::Node transform = e["transform"];
 
-			auto component = entity->addComponent<CTransform>(
-				sf::Vector2f(transform["position"][0].as<float>(), transform["position"][1].as<float>()),
-				sf::Vector2f(0.0f, 0.0f),
-				transform["angle"].as<int>()
-			);
+			if (transform["grid"].IsDefined()) {
+				auto component = entity->addComponent<CTransform>(
+					gridToPixel(
+						transform["grid"]["size"].as<int>(),
+						transform["grid"]["x"].as<int>(),
+						transform["grid"]["y"].as<int>()
+					),
+					sf::Vector2(0.0f, 0.0f),
+					transform["angle"].as<int>()
+				);
+			}
+			else {
+				auto component = entity->addComponent<CTransform>(
+					sf::Vector2f(transform["position"][0].as<float>(), transform["position"][1].as<float>()),
+					sf::Vector2f(0.0f, 0.0f),
+					transform["angle"].as<int>()
+				);
+			}
 		}		
 		if (e["text"].IsDefined()) {
 			const YAML::Node text = e["text"];
@@ -143,4 +154,13 @@ void SceneBuilder::build() {
 			}
 		}
 	}
+}
+
+sf::Vector2f SceneBuilder::gridToPixel(int gridSize, int gridX, int gridY) const {
+	sf::Vector2u windowSize = m_game->window().getSize();
+
+	return  sf::Vector2f(
+		gridSize * gridX,
+		windowSize.y - (gridSize * gridY)
+	);
 }

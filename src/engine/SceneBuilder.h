@@ -13,6 +13,8 @@ class SceneBuilder {
 
 	void build();
 
+	sf::Vector2f gridToPixel(int gridSize, int gridX, int gridY) const;
+
 public:
 	SceneBuilder(
 		const std::string& sceneFile,

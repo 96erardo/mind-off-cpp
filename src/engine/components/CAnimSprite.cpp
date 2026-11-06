@@ -34,6 +34,16 @@ void CAnimSprite::stop() {
 	m_running = false;
 }
 
+void CAnimSprite::set(const std::string& name) {
+	m_currentAnim = name;
+	m_currentRect = calcFrameRect(m_animations.at(name)[0]);
+	m_sprite.setTextureRect(m_currentRect);
+
+	m_frameCount = 0;
+	m_animIndex = 0;
+	m_running = false;
+}
+
 void CAnimSprite::update() {
 	if (m_running) {
 		m_frameCount++;

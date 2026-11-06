@@ -90,6 +90,8 @@ public:
 
     void stop();
 
+    void set(const std::string& name);
+
     void update();
 
     void setPosition(const sf::Vector2f& position);

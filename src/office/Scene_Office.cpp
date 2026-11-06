@@ -8,17 +8,11 @@ Scene_Office::Scene_Office(
     const std::string& specFile
 ): m_sceneBuilder(specFile, game, this) {
     m_game = game;
-
-    init();
 };
 
 void Scene_Office::doAction(const Action& action) {
     set(action.name(), action.type() == "START");
 };
-
-void Scene_Office::init () {
-
-}
 
 sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, float gridX, float gridY) {
 	auto animation = entity->getComponent<CAnimation>();

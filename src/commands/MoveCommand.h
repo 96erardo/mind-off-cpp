@@ -1,14 +1,8 @@
 #pragma once
 #include <SFML/System.hpp>
 #include "engine/Entity.h"
+#include "Direction.h"
 #include "ICommand.h"
-
-enum class Direction {
-	UP,
-	RIGHT,
-	DOWN,
-	LEFT
-};
 
 class MoveCommand : public ICommand {
 	int          m_units;

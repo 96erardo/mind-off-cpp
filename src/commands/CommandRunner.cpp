@@ -3,6 +3,7 @@
 #include "CommandRunner.h"
 #include "WaitCommand.h"
 #include "MoveCommand.h"
+#include "TurnCommand.h"
 
 CommandRunner::CommandRunner () {}
 
@@ -37,6 +38,16 @@ void CommandRunner::init(const std::string& config) {
 				)
 			);
 		}
+		else if (command == "TURN") {
+			file >> name >> dir >> amount;
+
+			m_commands.push_back(
+				std::make_unique<TurnCommand>(
+					m_scene->getEntity(name),
+					Direction{ dir }
+				)
+			);
+		}
 	}
 }
 
@@ -54,8 +65,6 @@ void CommandRunner::update(float dt) {
 		if (status == CommandStatus::Running || status == CommandStatus::Failed) {
 			return;
 		}
-
-		std::cout << "Finished" << std::endl;
 
 		++m_current;
 		m_started = false;
