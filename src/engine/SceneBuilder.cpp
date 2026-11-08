@@ -3,6 +3,7 @@
 #include "GameEngine.h"
 #include "menu/scripts/MenuScript.h"
 #include "office/scripts/OfficeScript.h"
+#include "office/scripts/DialogScript.h"
 
 SceneBuilder::SceneBuilder(const std::string& sceneFile, GameEngine* game, Scene* scene): m_game(game), m_scene(scene) {
 	m_config = YAML::LoadFile(sceneFile);
@@ -39,15 +40,37 @@ void SceneBuilder::build() {
 					transform["angle"].as<int>()
 				);
 			}
-		}		
+		}
+		if (e["rectangle"].IsDefined()) {
+			const YAML::Node rect = e["rectangle"];
+
+			auto& component = entity->addComponent<CRectangle>(
+				sf::Vector2f(
+					rect["width"].as<float>(),
+					rect["height"].as<float>()
+				)
+			);
+
+			component.setFillColor(
+				sf::Color(
+					rect["color"][0].as<std::uint8_t>(),
+					rect["color"][1].as<std::uint8_t>(),
+					rect["color"][2].as<std::uint8_t>(),
+					rect["color"][3].as<std::uint8_t>()
+				)
+			);
+
+			if (entity->hasComponent<CTransform>()) {
+				component.setPosition(entity->getComponent<CTransform>().pos);
+			}
+		}
 		if (e["text"].IsDefined()) {
 			const YAML::Node text = e["text"];
 			
-			auto component = entity->addComponent<CText>(
+			entity->addComponent<CText>(
 				*m_game->assets().getFont(text["font"].as<std::string>())
 			);
 
-			entity->getComponent<CText>().setPosition(sf::Vector2f(text["position"][0].as<float>(), text["position"][1].as<float>()));
 			entity->getComponent<CText>().setCharacterSize(text["size"].as<int>());
 			entity->getComponent<CText>().setString(text["value"].as<std::string>());
 			
@@ -59,6 +82,10 @@ void SceneBuilder::build() {
 					text["color"][3].as<std::uint8_t>()
 				)
 			);
+
+			if (entity->hasComponent<CTransform>()) {
+				entity->getComponent<CText>().setPosition(sf::Vector2f(entity->getComponent<CTransform>().pos));
+			}
 		}
 		if (e["sprite"].IsDefined()) {
 			const std::string texName = e["sprite"]["texture"].as<std::string>();
@@ -151,6 +178,9 @@ void SceneBuilder::build() {
 				const std::string commands = e["script"]["params"][0].as<std::string>();
 
 				entity->addComponent<OfficeScript>(m_game, m_scene, commands);
+			}
+			else if (name == "DialogScript") {
+				entity->addComponent<DialogScript>(m_game, entity);
 			}
 		}
 	}

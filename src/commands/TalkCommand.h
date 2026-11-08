@@ -1,0 +1,17 @@
+#pragma once
+#include "ICommand.h"
+#include "engine/Entity.h"
+#include "engine/components/Components.h"
+
+class TalkCommand : public ICommand {
+	std::string m_name;
+	std::string m_text;
+	Entity*     m_dialog;
+
+public:
+	TalkCommand(Entity* dialog, const std::string& name, const std::string& m_text);
+
+	void start() override;
+
+	CommandStatus update(float dt) override;
+};

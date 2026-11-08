@@ -4,6 +4,7 @@
 #include "WaitCommand.h"
 #include "MoveCommand.h"
 #include "TurnCommand.h"
+#include "TalkCommand.h"
 
 CommandRunner::CommandRunner () {}
 
@@ -12,12 +13,11 @@ CommandRunner::CommandRunner(Scene* s, const std::string& config): m_scene(s) {
 }
 
 void CommandRunner::init(const std::string& config) {
-	std::string command, name;
+	std::string command, name, text;
 	float time;
 	int dir, amount;
 
 	std::ifstream file(config, std::ios::in);
-
 
 	while (file >> command) {
 		if (command == "WAIT") {
@@ -39,12 +39,24 @@ void CommandRunner::init(const std::string& config) {
 			);
 		}
 		else if (command == "TURN") {
-			file >> name >> dir >> amount;
+			file >> name >> dir;
 
 			m_commands.push_back(
 				std::make_unique<TurnCommand>(
 					m_scene->getEntity(name),
 					Direction{ dir }
+				)
+			);
+		}
+		else if (command == "TALK") {
+			file >> name;
+			std::getline(file >> std::ws, text);
+
+			m_commands.push_back(
+				std::make_unique<TalkCommand>(
+					m_scene->getEntity("DialogBox"),
+					name,
+					text
 				)
 			);
 		}

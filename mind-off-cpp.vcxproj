@@ -153,11 +153,13 @@
   <ItemGroup>
     <ClCompile Include="src\commands\CommandRunner.cpp" />
     <ClCompile Include="src\commands\MoveCommand.cpp" />
+    <ClCompile Include="src\commands\TalkCommand.cpp" />
     <ClCompile Include="src\commands\TurnCommand.cpp" />
     <ClCompile Include="src\commands\WaitCommand.cpp" />
     <ClCompile Include="src\engine\Action.cpp" />
     <ClCompile Include="src\engine\Assets.cpp" />
     <ClCompile Include="src\engine\components\CAnimSprite.cpp" />
+    <ClCompile Include="src\engine\components\CRectangle.cpp" />
     <ClCompile Include="src\engine\components\CSprite.cpp" />
     <ClCompile Include="src\engine\components\CText.cpp" />
     <ClCompile Include="src\engine\Entity.cpp" />
@@ -171,6 +173,7 @@
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\menu\Scene_Menu.cpp" />
     <ClCompile Include="src\menu\scripts\MenuScript.cpp" />
+    <ClCompile Include="src\office\scripts\DialogScript.cpp" />
     <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
     <ClCompile Include="src\office\Scene_Office.cpp" />
   </ItemGroup>
@@ -179,6 +182,7 @@
     <ClInclude Include="src\commands\Direction.h" />
     <ClInclude Include="src\commands\ICommand.h" />
     <ClInclude Include="src\commands\MoveCommand.h" />
+    <ClInclude Include="src\commands\TalkCommand.h" />
     <ClInclude Include="src\commands\TurnCommand.h" />
     <ClInclude Include="src\commands\WaitCommand.h" />
     <ClInclude Include="src\engine\Action.h" />
@@ -195,6 +199,7 @@
     <ClInclude Include="src\engine\SceneBuilder.h" />
     <ClInclude Include="src\menu\Scene_Menu.h" />
     <ClInclude Include="src\menu\scripts\MenuScript.h" />
+    <ClInclude Include="src\office\scripts\DialogScript.h" />
     <ClInclude Include="src\office\scripts\OfficeScript.h" />
     <ClInclude Include="src\office\Scene_Office.h" />
   </ItemGroup>

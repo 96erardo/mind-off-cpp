@@ -38,7 +38,13 @@ Entity* Entity::parent() {
 }
 
 Entity* Entity::children(const std::string& name) {
-	return m_parent;
+	for (auto& children : m_children) {
+		if (children->name() == name) {
+			return children;
+		}
+	}
+	
+	throw "Could not find children";
 }
 
 bool Entity::isActive() const {

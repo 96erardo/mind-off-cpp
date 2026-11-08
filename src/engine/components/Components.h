@@ -40,6 +40,18 @@ public:
     }
 };
 
+class CRectangle : public CDrawable {
+private:
+    sf::RectangleShape m_rect;
+
+public:
+    CRectangle(sf::Vector2f size);
+
+    void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
+    void setPosition(const sf::Vector2f& position);
+    void setFillColor(const sf::Color& color);
+};
+
 class CText : public CDrawable {
 private:
     sf::Text m_text;
