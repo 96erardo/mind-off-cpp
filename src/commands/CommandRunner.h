@@ -9,7 +9,6 @@ class CommandRunner {
 private:
 	std::vector<std::unique_ptr<ICommand>> m_commands;
 	std::size_t                            m_current = 0;
-	bool                                   m_started = false;
 	Scene*                                 m_scene;
 
 	void init (const std::string& config);

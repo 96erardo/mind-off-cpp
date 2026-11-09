@@ -12,10 +12,15 @@ void TalkCommand::start() {
 }
 
 CommandStatus TalkCommand::update(float dt) {
-	if (m_scene->has("Enter")) {
-		m_dialog->setVisible(false);
+	m_duration = std::min(m_duration + dt, 1.0f);
 
-		return CommandStatus::Finished;
+	if (m_duration >= 1.0f) {
+		if (m_scene->has("Enter")) {
+			std::cout << "Enter Pressed!" << std::endl;
+			m_dialog->setVisible(false);
+
+			return CommandStatus::Finished;
+		}
 	}
 
 	return CommandStatus::Running;

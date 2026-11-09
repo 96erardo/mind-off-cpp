@@ -19,7 +19,7 @@ void Scene::set (const std::string& action, bool value) {
 bool Scene::has(const std::string& action) {
 	auto it = m_actionMap.find(action);
 
-	return it != m_actionMap.end();
+	return it != m_actionMap.end() && it->second == true;
 }
 
 bool Scene::pressed(const std::string& action) {

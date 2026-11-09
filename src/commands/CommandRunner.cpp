@@ -20,6 +20,7 @@ void CommandRunner::init(const std::string& config) {
 	std::ifstream file(config, std::ios::in);
 
 	while (file >> command) {
+		std::cout << command << std::endl;
 		if (command == "WAIT") {
 			file >> time;
 
@@ -67,21 +68,15 @@ void CommandRunner::init(const std::string& config) {
 }
 
 void CommandRunner::update(float dt) {
-	while (m_current < m_commands.size()) {
-		auto& command = m_commands[m_current];
+	if (m_current < m_commands.size()) {
+		const CommandStatus status = m_commands[m_current]->update(dt);
 
-		if (!m_started) {
-			command->start();
-			m_started = true;
+		if (status == CommandStatus::Finished) {
+			++m_current;
+			
+			if (m_current < m_commands.size()) {
+				m_commands[m_current]->start();
+			}
 		}
-
-		const CommandStatus status = command->update(dt);
-
-		if (status == CommandStatus::Running || status == CommandStatus::Failed) {
-			return;
-		}
-
-		++m_current;
-		m_started = false;
 	}
 }
