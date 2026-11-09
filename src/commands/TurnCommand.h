@@ -8,7 +8,7 @@ class TurnCommand : public ICommand {
 	Direction    m_dir;
 
 public:
-	TurnCommand(Entity* e, Direction d);
+	TurnCommand(Scene* scene, Entity* e, Direction d);
 
 	void start() override;
 

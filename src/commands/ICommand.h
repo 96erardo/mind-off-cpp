@@ -1,4 +1,5 @@
 #pragma once
+#include "engine/Scene.h"
 
 enum class CommandStatus {
 	Running,
@@ -7,7 +8,11 @@ enum class CommandStatus {
 };
 
 class ICommand {
+protected:
+	Scene* m_scene;
 public:
+	ICommand(Scene* scene);
+
 	virtual ~ICommand() = default;
 
 	virtual void start() = 0;

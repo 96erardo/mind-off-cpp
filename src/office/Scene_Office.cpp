@@ -8,7 +8,14 @@ Scene_Office::Scene_Office(
     const std::string& specFile
 ): m_sceneBuilder(specFile, game, this) {
     m_game = game;
+
+    init();
 };
+
+void Scene_Office::init() {
+    registerBinding(sf::Keyboard::Key::Enter, "Enter");
+    registerBinding(sf::Keyboard::Key::Space, "Enter");
+}
 
 void Scene_Office::doAction(const Action& action) {
     set(action.name(), action.type() == "START");
@@ -58,7 +65,7 @@ void Scene_Office::sRender(sf::RenderTarget& target) {
     target.clear(sf::Color::White);
 
     for (auto& entity : m_entities.getEntities()) {
-        if (entity->hasComponent<CDrawable>()) {
+        if (entity->hasComponent<CDrawable>() && entity->isVisible()) {
             target.draw(entity->getComponent<CDrawable>());
         }
     }

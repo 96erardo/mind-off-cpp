@@ -14,7 +14,7 @@ class MoveCommand : public ICommand {
 	sf::Vector2f getMoveVector (Direction d);
 
 public:
-	MoveCommand(Entity* e, Direction d, int u);
+	MoveCommand(Scene* scene, Entity* e, Direction d, int u);
 
 	void start() override;
 	CommandStatus update(float dt) override;

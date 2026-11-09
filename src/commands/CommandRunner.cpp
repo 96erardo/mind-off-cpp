@@ -24,7 +24,7 @@ void CommandRunner::init(const std::string& config) {
 			file >> time;
 
 			m_commands.push_back(
-				std::make_unique<WaitCommand>(time)
+				std::make_unique<WaitCommand>(m_scene, time)
 			);
 		}
 		else if (command == "MOVE") {
@@ -32,6 +32,7 @@ void CommandRunner::init(const std::string& config) {
 
 			m_commands.push_back(
 				std::make_unique<MoveCommand>(
+					m_scene,
 					m_scene->getEntity(name),
 					Direction{ dir },
 					amount
@@ -43,6 +44,7 @@ void CommandRunner::init(const std::string& config) {
 
 			m_commands.push_back(
 				std::make_unique<TurnCommand>(
+					m_scene,
 					m_scene->getEntity(name),
 					Direction{ dir }
 				)
@@ -54,6 +56,7 @@ void CommandRunner::init(const std::string& config) {
 
 			m_commands.push_back(
 				std::make_unique<TalkCommand>(
+					m_scene,
 					m_scene->getEntity("DialogBox"),
 					name,
 					text

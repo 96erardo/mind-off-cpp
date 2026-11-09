@@ -14,10 +14,11 @@ class Entity {
     size_t               m_id = 0;
     std::string          m_tag = "default";
     std::string          m_name = "";
-    bool                 m_active = true;
     Components           m_components;
     Entity*              m_parent;
     std::vector<Entity*> m_children;
+    bool                 m_visible = true;
+    bool                 m_active = true;
 
 public:
     Entity(size_t id, const std::string& tag, const std::string& name);
@@ -29,6 +30,8 @@ public:
     const std::string& tag() const;
     bool isActive() const;
     void destroy();
+    bool isVisible() const;
+    void setVisible(bool visible);
 
     Entity* parent();
     Entity* children(const std::string& name);

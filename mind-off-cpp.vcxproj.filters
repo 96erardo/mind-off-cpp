@@ -81,6 +81,21 @@
     <ClCompile Include="src\engine\components\CAnimSprite.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\commands\TalkCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\commands\TurnCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\engine\components\CRectangle.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\office\scripts\DialogScript.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\commands\ICommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -140,10 +155,21 @@
     <ClInclude Include="src\engine\SceneBuilder.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\commands\Direction.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\commands\TalkCommand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\commands\TurnCommand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\office\scripts\DialogScript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />
-    <Text Include="assets\config\first_scene.txt" />
     <Text Include="assets\config\first_scene.script.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -151,58 +177,13 @@
     <Font Include="assets\fonts\dogicabold.ttf" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="assets\textures\office_tilemap.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\office_floor.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\carlos_front.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\column.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\column_base.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\column_top.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\wall.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\wall_base.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\wall_up_corner.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\wall_up.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\plant_1.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\plant_2.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\plant_3.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\table.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\table_horizontal.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\table_vertical.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\textures\you_front.png">
-      <Filter>Resource Files</Filter>
-    </Image>
     <Image Include="assets\textures\office_tilemap_complete.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\character_2.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\office_items.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

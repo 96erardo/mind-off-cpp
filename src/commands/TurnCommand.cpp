@@ -1,6 +1,6 @@
 #include "TurnCommand.h"
 
-TurnCommand::TurnCommand(Entity* entity, Direction dir): m_entity(entity), m_dir(dir) {}
+TurnCommand::TurnCommand(Scene* scene, Entity* entity, Direction dir): ICommand(scene),  m_entity(entity), m_dir(dir) {}
 
 void TurnCommand::start() {}
 

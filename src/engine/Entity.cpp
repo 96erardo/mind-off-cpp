@@ -54,3 +54,15 @@ bool Entity::isActive() const {
 void Entity::destroy() {
 	m_active = false;
 }
+
+bool Entity::isVisible() const {
+	return m_visible;
+}
+
+void Entity::setVisible(bool visible) {
+	m_visible = visible;
+
+	for (auto& children : m_children) {
+		children->setVisible(visible);
+	}
+}

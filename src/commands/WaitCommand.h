@@ -6,7 +6,7 @@ class WaitCommand : public ICommand {
 	float m_elapsed = 0.0;
 
 public:
-	WaitCommand(float d);
+	WaitCommand(Scene* scene, float d);
 
 	void start () override;
 	CommandStatus update(float dt) override;

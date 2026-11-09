@@ -1,18 +1,22 @@
 #include "TalkCommand.h"
 #include "office/scripts/DialogScript.h"
 
-TalkCommand::TalkCommand(Entity* dialog, const std::string& name, const std::string& text) : m_dialog(dialog), m_name(name), m_text(text) {
+TalkCommand::TalkCommand(Scene* scene, Entity* dialog, const std::string& name, const std::string& text) : ICommand(scene), m_dialog(dialog), m_name(name), m_text(text) {
 
 }
 
 void TalkCommand::start() {
+	m_dialog->setVisible(true);
 
+	m_dialog->getComponent<DialogScript>().talk(m_name, m_text);
 }
 
 CommandStatus TalkCommand::update(float dt) {
-	auto& dialog = m_dialog->getComponent<DialogScript>();
+	if (m_scene->has("Enter")) {
+		m_dialog->setVisible(false);
 
-	dialog.talk(m_name, m_text);
+		return CommandStatus::Finished;
+	}
 
-	return CommandStatus::Finished;
+	return CommandStatus::Running;
 }

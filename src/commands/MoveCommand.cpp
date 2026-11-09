@@ -1,6 +1,6 @@
 #include "MoveCommand.h"
 
-MoveCommand::MoveCommand(Entity* e, Direction d, int u) : m_entity(e), m_units(u), m_dir(d) {
+MoveCommand::MoveCommand(Scene* scene, Entity* e, Direction d, int u) : ICommand(scene), m_entity(e), m_units(u), m_dir(d) {
 	m_move = getMoveVector(d);
 	if (e->hasComponent<CTransform>()) {
 		m_dest = e->getComponent<CTransform>().pos + (m_move * static_cast<float>(u) * 16.0f);

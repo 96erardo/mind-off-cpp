@@ -152,6 +152,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\commands\CommandRunner.cpp" />
+    <ClCompile Include="src\commands\ICommand.cpp" />
     <ClCompile Include="src\commands\MoveCommand.cpp" />
     <ClCompile Include="src\commands\TalkCommand.cpp" />
     <ClCompile Include="src\commands\TurnCommand.cpp" />

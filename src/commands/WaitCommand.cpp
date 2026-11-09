@@ -2,7 +2,7 @@
 #include <iostream>
 #include "WaitCommand.h"
 
-WaitCommand::WaitCommand (float d): m_duration (d) {
+WaitCommand::WaitCommand (Scene* scene, float d): ICommand(scene), m_duration (d) {
 
 }
 

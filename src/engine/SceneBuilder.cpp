@@ -19,6 +19,13 @@ void SceneBuilder::build() {
 			true
 		);
 
+		if (e["visible"].IsDefined()) {
+			entity->setVisible(e["visible"].as<bool>());
+		}
+		else {
+			entity->setVisible(true);
+		}
+
 		if (e["transform"].IsDefined()) {
 			const YAML::Node transform = e["transform"];
 

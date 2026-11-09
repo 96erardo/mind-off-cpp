@@ -9,7 +9,7 @@ class TalkCommand : public ICommand {
 	Entity*     m_dialog;
 
 public:
-	TalkCommand(Entity* dialog, const std::string& name, const std::string& m_text);
+	TalkCommand(Scene* scene, Entity* dialog, const std::string& name, const std::string& m_text);
 
 	void start() override;
 
