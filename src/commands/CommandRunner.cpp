@@ -20,7 +20,6 @@ void CommandRunner::init(const std::string& config) {
 	std::ifstream file(config, std::ios::in);
 
 	while (file >> command) {
-		std::cout << command << std::endl;
 		if (command == "WAIT") {
 			file >> time;
 
@@ -54,6 +53,12 @@ void CommandRunner::init(const std::string& config) {
 		else if (command == "TALK") {
 			file >> name;
 			std::getline(file >> std::ws, text);
+
+			std::size_t pos = 0;
+			while ((pos = text.find("\\n", pos)) != std::string::npos) {
+				text.replace(pos, 2, "\n");
+				++pos;
+			}
 
 			m_commands.push_back(
 				std::make_unique<TalkCommand>(
