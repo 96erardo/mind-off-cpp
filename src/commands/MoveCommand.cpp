@@ -2,13 +2,12 @@
 
 MoveCommand::MoveCommand(Scene* scene, Entity* e, Direction d, int u) : ICommand(scene), m_entity(e), m_units(u), m_dir(d) {
 	m_move = getMoveVector(d);
-	if (e->hasComponent<CTransform>()) {
-		m_dest = e->getComponent<CTransform>().pos + (m_move * static_cast<float>(u) * 16.0f);
-	}
 }
 
 void MoveCommand::start() {
-
+	if (m_entity->hasComponent<CTransform>()) {
+		m_dest = m_entity->getComponent<CTransform>().pos + (m_move * static_cast<float>(m_units) * 16.0f);
+	}
 }
 
 CommandStatus MoveCommand::update(float dt) {
