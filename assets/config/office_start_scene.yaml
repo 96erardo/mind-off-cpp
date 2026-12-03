@@ -241,6 +241,26 @@ entities:
         left:  [4,5,6,7]
         up:    [8,9,10,11]
         right: [15,14,13,12]
+  - name: "You"
+    tag: "Character"
+    transform:
+      grid:
+        size: 16
+        x: 9
+        y: 8
+      position: [10.0, 20.0]
+      angle: 0
+    animated_sprite:
+      texture: "Character_1"
+      gridSize: 32
+      columns: 4
+      rows: 4
+      duration: 10
+      animations:
+        down:  [0,1,2,3]
+        left:  [4,5,6,7]
+        up:    [8,9,10,11]
+        right: [15,14,13,12]
   - name: "DialogBox"
     tag: "UI"
     visible: false
