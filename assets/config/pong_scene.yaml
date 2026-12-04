@@ -1,0 +1,93 @@
+entities:
+  - name: "Root"
+    tag: "System"
+    transform:
+      position: [0.0, 0.0]
+      angle: 0
+    rectangle:
+      width: 320
+      height: 180
+      color: [0,0,0,255]
+    script:
+      name: "PongScript"
+      params:
+        - "assets/config/pong_scene.script.txt"
+  - name: "Player"
+    tag: "Paddle"
+    transform:
+      position: [10.0, 65.0]
+      angle: 0
+    rectangle:
+      width: 15
+      height: 50
+      color: [255,255,255,255]
+  - name: "CPU"
+    tag: "Paddle"
+    transform:
+      position: [295.0, 65.0]
+      angle: 0
+    rectangle:
+      width: 15
+      height: 50
+      color: [255,255,255,255]
+  - name: "Ball"
+    tag: "Ball"
+    transform:
+      position: [157.5, 87.5]
+      angle: 0
+    rectangle:
+      width: 10
+      height: 10
+      color: [255,255,255,255]
+  - name: "DialogBox"
+    tag: "UI"
+    visible: false
+    script:
+      name: "DialogScript"
+  - name: "ContentBox"
+    tag: "UI"
+    visible: false
+    parent: "DialogBox"
+    transform:
+      position: [5.0, 135.0]
+      angle: 0
+    rectangle:
+      width: 310
+      height: 40
+      color: [173,169,169,255]
+  - name: "ContentText"
+    tag: "UI"
+    visible: false
+    parent: "ContentBox"
+    transform:
+      position: [8.0, 138.0]
+      angle: 0
+    text: 
+      value: ""
+      font: Dogica
+      size: 6
+      line_spacing: 1.8
+      color: [0,0,0,255]
+  - name: "TitleBox"
+    tag: "UI"
+    visible: false
+    parent: "DialogBox"
+    transform:
+      position: [8.0, 121.0]
+      angle: 0
+    rectangle:
+      width: 44
+      height: 14
+      color: [173,169,169,255]
+  - name: "TitleText"
+    tag: "UI"
+    visible: false
+    parent: "TitleBox"
+    transform:
+      position: [11.0, 124.0]
+      angle: 0
+    text:
+      value: ""
+      font: Dogica
+      size: 6
+      color: [0,0,0,255]

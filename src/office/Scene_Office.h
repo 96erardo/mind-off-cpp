@@ -13,8 +13,6 @@ class Scene_Office : public Scene {
 	void sAnimation();
 	void sRender(sf::RenderTarget& target) override;
 
-	sf::Vector2f gridToMidPixel(Entity* entity, float gridX, float gridY);
-
 public:
 	Scene_Office(
 		GameEngine* game, 

@@ -19,6 +19,8 @@ void CommandRunner::init(const std::string& config) {
 
 	std::ifstream file(config, std::ios::in);
 
+	m_status = CommandStatus::Running;
+
 	while (file >> command) {
 		if (command == "WAIT") {
 			file >> time;
@@ -82,6 +84,17 @@ void CommandRunner::update(float dt) {
 			if (m_current < m_commands.size()) {
 				m_commands[m_current]->start();
 			}
+			else {
+				m_status = CommandStatus::Finished;
+			}
 		}
 	}
+}
+
+bool CommandRunner::isRunning() const {
+	return m_status == CommandStatus::Running;
+}
+
+bool CommandRunner::isFinished() const {
+	return m_status == CommandStatus::Finished;
 }

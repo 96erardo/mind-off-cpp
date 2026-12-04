@@ -21,17 +21,6 @@ void Scene_Office::doAction(const Action& action) {
     set(action.name(), action.type() == "START");
 };
 
-sf::Vector2f Scene_Office::gridToMidPixel(Entity* entity, float gridX, float gridY) {
-	auto animation = entity->getComponent<CAnimation>();
-	sf::Vector2i size = animation.animation.getSize();
-    sf::Vector2u wSize = m_game->window().getSize();    
-
-    return  sf::Vector2f(
-        (gridX * 16.0f) + (size.x / 2.0f),
-        wSize.y - (size.y / 2.0f) - (gridY * 16.0f)
-    );
-}
-
 void Scene_Office::sUpdate(float dt) {
     for (auto& entity : m_entities.getEntities()) {
         if (entity->hasComponent<CScript>()) {
