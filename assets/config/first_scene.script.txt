@@ -1,15 +1,16 @@
 WAIT 2.2
 TALK You Here he comes...
-MOVE Carlos 1 6
-MOVE Carlos 0 2
+MOVE Carlos 1 8
+MOVE Carlos 0 1
 WAIT 1
 TALK Carlos ???
+MOVE Carlos 0 1
 MOVE Carlos 1 3
 MOVE Carlos 0 2
-TALK Carlos Why the hell is there a ping pong table in the office?
+TALK Carlos Why the hell is there a ping pong table \nin the office?
 TALK You So...
 TALK You You noticed...
-TALK You You and me are going to handle some business that happened here yesterday
+TALK You You and me are going to handle some business \nthat happened here yesterday
 TALK You Its time to settle it.
 TALK Carlos Settle what??!!
 TALK Carlos What did I say yesterday??!!
@@ -23,11 +24,10 @@ TALK You Fair enough
 TURN Carlos 3
 WAIT 1
 TALK Carlos Where did you get that table anyways?
-MOVE You 2 1
 TURN You 3
 WAIT 0.5
 TALK You I brought it here from the cowork's public space
-TALK Carlos How are we going to play if the table is nex to the wall?
+TALK Carlos How are we going to play if the table is next \nto the wall?
 TALK You So you ARE scared!
 TALK Carlos ...
 TALK You Common we'll move things around to make it fit

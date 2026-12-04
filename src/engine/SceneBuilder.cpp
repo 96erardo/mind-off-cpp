@@ -81,6 +81,10 @@ void SceneBuilder::build() {
 			entity->getComponent<CText>().setCharacterSize(text["size"].as<int>());
 			entity->getComponent<CText>().setString(text["value"].as<std::string>());
 			
+			if (text["line_spacing"].IsDefined()) {
+				entity->getComponent<CText>().setLineSpacing(text["line_spacing"].as<float>());
+			}
+			
 			entity->getComponent<CText>().setFillColor(
 				sf::Color(
 					text["color"][0].as<std::uint8_t>(),

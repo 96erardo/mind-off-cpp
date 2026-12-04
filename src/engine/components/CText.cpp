@@ -12,6 +12,10 @@ void CText::setCharacterSize(unsigned int size) {
 	m_text.setCharacterSize(size);
 }
 
+void CText::setLineSpacing(float factor) {
+	m_text.setLineSpacing(factor);
+}
+
 void CText::setString(const sf::String& string) {
 	m_text.setString(string);
 }

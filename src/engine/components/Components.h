@@ -62,6 +62,7 @@ public:
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);
     void setCharacterSize(unsigned int size);
+    void setLineSpacing(float factor);
     void setString(const sf::String& string);
     void setFillColor(const sf::Color& color);
 };
