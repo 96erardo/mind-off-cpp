@@ -4,8 +4,8 @@
 #include "GameEngine.h"
 #include "Action.h"
 
-GameEngine::GameEngine(const sf::Vector2i& size, const std::string& configPath): m_size(size) {
-    init(size, configPath);
+GameEngine::GameEngine(const sf::Vector2f& size, const std::string& configPath): m_size(size) {
+    init(configPath);
 };
 
 GameEngine::~GameEngine() {
@@ -16,11 +16,11 @@ GameEngine::~GameEngine() {
     }
 }
 
-void GameEngine::init(const sf::Vector2i& size, const std::string& configPath) {
+void GameEngine::init(const std::string& configPath) {
     m_assets = Assets();
 
     m_window = sf::RenderWindow(
-        sf::VideoMode(sf::Vector2u(size.x, size.y)),
+        sf::VideoMode(sf::Vector2u(m_size.x, m_size.y)),
         "Mind Off",
         sf::Style::Default,
         sf::State::Windowed
@@ -31,7 +31,7 @@ void GameEngine::init(const sf::Vector2i& size, const std::string& configPath) {
     loadAssets(configPath);
 }
 
-const sf::Vector2i& GameEngine::size() const {
+const sf::Vector2f& GameEngine::size() const {
     return m_size;
 }
 

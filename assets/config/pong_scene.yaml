@@ -102,7 +102,7 @@ entities:
       config:
         x: 0
         y: 0
-        width: 960
-        height: 1080
+        width: 938
+        height: 1078
     script:
       name: "SlideScript"

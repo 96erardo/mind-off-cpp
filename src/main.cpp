@@ -4,7 +4,7 @@
 
 int main()
 {
-    GameEngine game(sf::Vector2i(320, 180), "assets/config/globals.txt");
+    GameEngine game(sf::Vector2f(320.0f, 180.0f), "assets/config/globals.txt");
 
     game.changeScene("Menu", new Scene_Pong(&game, "assets/config/pong_scene.yaml"), new Fade(1));
 

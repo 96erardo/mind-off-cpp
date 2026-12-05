@@ -15,22 +15,22 @@ class GameEngine {
     Scene*                         m_pendingScene = nullptr;
     std::string                    m_pendingSceneName;
     bool                           m_running = true;
-    sf::Vector2i                   m_size;
+    sf::Vector2f                   m_size;
 
-    void init(const sf::Vector2i& size, const std::string& configPath);
+    void init(const std::string& configPath);
     void update(float dt);
     void render();
     void loadAssets(const std::string& path);
     void sUserInput();
 
 public:
-    GameEngine(const sf::Vector2i& size, const std::string& configPath);
+    GameEngine(const sf::Vector2f& size, const std::string& configPath);
     ~GameEngine();
 
     void run();
     void quit();
     bool isRunning();
-    const sf::Vector2i& size() const;
+    const sf::Vector2f& size() const;
 
     sf::RenderWindow& window();
     Scene* currentScene();

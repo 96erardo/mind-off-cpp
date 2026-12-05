@@ -15,11 +15,11 @@ void SlideScript::open() {
 		m_slide->setVisible(true);
 
 		const sf::IntRect& imgSize = m_slide->getComponent<CSprite>().getTextureRect();
-		const sf::Vector2i& windowSize = m_game->size();
+		const sf::Vector2f& windowSize = m_game->size();
 		
 		m_slide->getComponent<CSprite>().setScale(
 			sf::Vector2f(
-				windowSize.x / imgSize.size.x,
+				windowSize.y / imgSize.size.y,
 				windowSize.y / imgSize.size.y
 			)
 		);
