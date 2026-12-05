@@ -4,3 +4,4 @@ Texture    Character_2   assets/textures/character_2.png
 Texture    Character_1   assets/textures/character_1.png
 Texture    OfficeTileMap assets/textures/office_tilemap_complete.png
 Texture    OfficeItems   assets/textures/office_items.png
+Texture    Serving_1     assets/textures/serving_1.png

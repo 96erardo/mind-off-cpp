@@ -5,6 +5,7 @@
 #include "office/scripts/OfficeScript.h"
 #include "office/scripts/DialogScript.h"
 #include "pong/scripts/PongScript.h"
+#include "pong/scripts/SlideScript.h"
 
 SceneBuilder::SceneBuilder(const std::string& sceneFile, GameEngine* game, Scene* scene): m_game(game), m_scene(scene) {
 	m_config = YAML::LoadFile(sceneFile);
@@ -198,6 +199,9 @@ void SceneBuilder::build() {
 				const std::string commands = e["script"]["params"][0].as<std::string>();
 
 				entity->addComponent<PongScript>(m_game, m_scene, commands);
+			}
+			else if (name == "SlideScript") {
+				entity->addComponent<SlideScript>(m_game, entity);
 			}
 		}
 	}

@@ -76,6 +76,10 @@ public:
 
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);
+    void setScale(const sf::Vector2f& factor);
+
+    const sf::IntRect&   getTextureRect() const;
+    sf::FloatRect        getGlobalBounds() const;
 };
 
 typedef std::map<std::string, std::vector<int>> AnimMap;

@@ -15,6 +15,7 @@ class GameEngine {
     Scene*                         m_pendingScene = nullptr;
     std::string                    m_pendingSceneName;
     bool                           m_running = true;
+    sf::Vector2i                   m_size;
 
     void init(const sf::Vector2i& size, const std::string& configPath);
     void update(float dt);
@@ -29,6 +30,7 @@ public:
     void run();
     void quit();
     bool isRunning();
+    const sf::Vector2i& size() const;
 
     sf::RenderWindow& window();
     Scene* currentScene();

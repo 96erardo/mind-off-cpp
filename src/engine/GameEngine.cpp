@@ -4,7 +4,7 @@
 #include "GameEngine.h"
 #include "Action.h"
 
-GameEngine::GameEngine(const sf::Vector2i& size, const std::string& configPath) {
+GameEngine::GameEngine(const sf::Vector2i& size, const std::string& configPath): m_size(size) {
     init(size, configPath);
 };
 
@@ -29,6 +29,10 @@ void GameEngine::init(const sf::Vector2i& size, const std::string& configPath) {
     m_window.setFramerateLimit(60);
 
     loadAssets(configPath);
+}
+
+const sf::Vector2i& GameEngine::size() const {
+    return m_size;
 }
 
 void GameEngine::changeScene(const std::string& sceneName, Scene* scene, Transition* transition) {

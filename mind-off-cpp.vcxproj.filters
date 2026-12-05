@@ -102,6 +102,12 @@
     <ClCompile Include="src\pong\scripts\PongScript.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\pong\scripts\SlideScript.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\commands\SlideCommand.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -179,6 +185,12 @@
     <ClInclude Include="src\pong\scripts\PongScript.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\pong\scripts\SlideScript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\commands\SlideCommand.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />
@@ -200,6 +212,9 @@
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\textures\character_1.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\textures\serving_1.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

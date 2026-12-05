@@ -5,6 +5,7 @@
 #include "MoveCommand.h"
 #include "TurnCommand.h"
 #include "TalkCommand.h"
+#include "SlideCommand.h"
 
 CommandRunner::CommandRunner () {}
 
@@ -68,6 +69,17 @@ void CommandRunner::init(const std::string& config) {
 					m_scene->getEntity("DialogBox"),
 					name,
 					text
+				)
+			);
+		}
+		else if (command == "SLIDE") {
+			file >> name;
+
+			m_commands.push_back(
+				std::make_unique<SlideCommand>(
+					m_scene,
+					m_scene->getEntity("Slides"),
+					name
 				)
 			);
 		}

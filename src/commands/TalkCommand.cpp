@@ -16,7 +16,6 @@ CommandStatus TalkCommand::update(float dt) {
 
 	if (m_duration >= 1.0f) {
 		if (m_scene->has("Enter")) {
-			std::cout << "Enter Pressed!" << std::endl;
 			m_dialog->setVisible(false);
 
 			return CommandStatus::Finished;

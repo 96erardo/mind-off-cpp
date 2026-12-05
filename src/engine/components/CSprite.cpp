@@ -11,3 +11,15 @@ void CSprite::draw(sf::RenderTarget& target, sf::RenderStates states) const {
 void CSprite::setPosition(const sf::Vector2f& position) {
 	m_sprite.setPosition(position);
 }
+
+void CSprite::setScale(const sf::Vector2f& factor) {
+	m_sprite.setScale(factor);
+}
+
+const sf::IntRect& CSprite::getTextureRect() const {
+	return m_sprite.getTextureRect();
+}
+
+sf::FloatRect CSprite::getGlobalBounds() const {
+	return m_sprite.getGlobalBounds();
+}
