@@ -15,14 +15,22 @@ void SlideCommand::start() {
 		m_slide->getComponent<SlideScript>().open(m_texture, m_slideTime);
 	}
 	else {
-		
+		m_slide->getComponent<SlideScript>().close(m_slideTime);
 	}
 }
 
 CommandStatus SlideCommand::update(float dt) {
 	SlideStatus status = m_slide->getComponent<SlideScript>().status();
 
-	if (status == SlideStatus::Open) {
+	if (m_action == "OPEN" && status == SlideStatus::Open) {
+		m_elapsed = std::min<float>(m_elapsed + dt, m_waitTime);
+
+		if (m_elapsed == m_waitTime) {
+			return CommandStatus::Finished;
+		}
+	}
+
+	if (m_action == "CLOSE" && status == SlideStatus::Closed) {
 		m_elapsed = std::min<float>(m_elapsed + dt, m_waitTime);
 
 		if (m_elapsed == m_waitTime) {

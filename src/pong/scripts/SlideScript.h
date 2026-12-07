@@ -24,5 +24,5 @@ public:
 	void update(float dt) override;
 
 	void open(const std::string& textureName, float duration);
-	void close();
+	void close(float duration);
 };

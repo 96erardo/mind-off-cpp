@@ -3,3 +3,4 @@ TALK You Ready?
 TALK Carlos Ready!
 SLIDE OPEN 1 0.25 Serving_1
 SLIDE OPEN 1 0.25 Serving_2
+SLIDE CLOSE 1 0.25 Nothing

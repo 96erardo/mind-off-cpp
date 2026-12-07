@@ -18,6 +18,20 @@ void SlideScript::update(float dt) {
 			m_status = SlideStatus::Open;
 		}
 	}
+	else if (m_status == SlideStatus::Closing) {
+		float dest = m_game->size().x;
+		float speed = m_imgSize.size.x / m_duration;
+
+		m_slide->getComponent<CTransform>().pos.x = std::min<float>(
+			m_slide->getComponent<CTransform>().pos.x + (dt * speed),
+			dest
+		);
+
+		if (m_slide->getComponent<CTransform>().pos.x == dest) {
+			m_slide->setVisible(false);
+			m_status = SlideStatus::Closed;
+		}
+	}
 }
 
 SlideStatus SlideScript::status () const {
@@ -74,10 +88,10 @@ void SlideScript::open(const std::string& textureName, float duration) {
 	}
 }
 
-void SlideScript::close() {
+void SlideScript::close(float duration) {
 	if (m_status != SlideStatus::Closed) {
 		m_status = SlideStatus::Closing;
 
-		m_slide->setVisible(false);
+		m_duration = duration;
 	}
 }
