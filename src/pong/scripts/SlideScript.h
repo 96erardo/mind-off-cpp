@@ -11,8 +11,11 @@ enum class SlideStatus {
 };
 
 class SlideScript : public CScript {
-	Entity*     m_slide;
-	SlideStatus m_status;
+	Entity*       m_slide;
+	SlideStatus   m_status;
+	sf::FloatRect m_imgSize;
+	float         m_duration;
+
 public:
 	SlideScript(GameEngine* g, Entity* slide);
 
@@ -20,6 +23,6 @@ public:
 
 	void update(float dt) override;
 
-	void open();
+	void open(const std::string& textureName, float duration);
 	void close();
 };

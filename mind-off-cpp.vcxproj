@@ -227,6 +227,7 @@
     <Image Include="assets\textures\office_items.png" />
     <Image Include="assets\textures\office_tilemap_complete.png" />
     <Image Include="assets\textures\serving_1.png" />
+    <Image Include="assets\textures\serving_2.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\config\menu_scene.yaml" />

@@ -16,6 +16,10 @@ void CSprite::setScale(const sf::Vector2f& factor) {
 	m_sprite.setScale(factor);
 }
 
+void CSprite::setTexture(const sf::Texture& texture, bool resetRect) {
+	m_sprite.setTexture(texture, resetRect);
+}
+
 const sf::IntRect& CSprite::getTextureRect() const {
 	return m_sprite.getTextureRect();
 }

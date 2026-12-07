@@ -14,8 +14,8 @@ CommandRunner::CommandRunner(Scene* s, const std::string& config): m_scene(s) {
 }
 
 void CommandRunner::init(const std::string& config) {
-	std::string command, name, text;
-	float time;
+	std::string command, name, text, action;
+	float time, duration;
 	int dir, amount;
 
 	std::ifstream file(config, std::ios::in);
@@ -73,13 +73,16 @@ void CommandRunner::init(const std::string& config) {
 			);
 		}
 		else if (command == "SLIDE") {
-			file >> name;
+			file >> action >> time >> duration >> name;
 
 			m_commands.push_back(
 				std::make_unique<SlideCommand>(
 					m_scene,
 					m_scene->getEntity("Slides"),
-					name
+					name,
+					duration,
+					time,
+					action
 				)
 			);
 		}

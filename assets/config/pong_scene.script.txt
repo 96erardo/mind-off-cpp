@@ -1,4 +1,5 @@
 WAIT 1
 TALK You Ready?
 TALK Carlos Ready!
-SLIDE Serving_1
+SLIDE OPEN 1 0.25 Serving_1
+SLIDE OPEN 1 0.25 Serving_2

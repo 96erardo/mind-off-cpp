@@ -77,6 +77,7 @@ public:
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);
     void setScale(const sf::Vector2f& factor);
+    void setTexture(const sf::Texture& texture, bool resetRect = false);
 
     const sf::IntRect&   getTextureRect() const;
     sf::FloatRect        getGlobalBounds() const;
