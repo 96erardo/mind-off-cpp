@@ -220,6 +220,9 @@
     <Image Include="assets\textures\serving_2.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="assets\textures\serving_3.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\config\menu_scene.yaml" />

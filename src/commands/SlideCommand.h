@@ -12,7 +12,9 @@ private:
 	float       m_elapsed;
 
 public:
-	SlideCommand(Scene* scene, Entity* slide, const std::string& textureName, float slideTime, float waitTime, const std::string& action);
+	SlideCommand(Scene* scene, Entity* slide, const std::string& textureName, float slideTime, float waitTime); // Action = OPEN
+
+	SlideCommand(Scene* scene, Entity* slide, float slideTime, float waitTime); // Action = CLOSE
 
 	void start() override;
 

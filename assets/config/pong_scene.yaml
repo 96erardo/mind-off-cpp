@@ -39,6 +39,21 @@ entities:
       width: 10
       height: 10
       color: [255,255,255,255]
+  - name: "Slides"
+    tag: "UI"
+    visible: false
+    transform:
+      position: [5.0, 35.0]
+      angle: 0
+    sprite:
+      texture: "Serving_1"
+      config:
+        x: 0
+        y: 0
+        width: 938
+        height: 1078
+    script:
+      name: "SlideScript"
   - name: "DialogBox"
     tag: "UI"
     visible: false
@@ -91,18 +106,3 @@ entities:
       font: Dogica
       size: 6
       color: [0,0,0,255]
-  - name: "Slides"
-    tag: "UI"
-    visible: false
-    transform:
-      position: [5.0, 35.0]
-      angle: 0
-    sprite:
-      texture: "Serving_1"
-      config:
-        x: 0
-        y: 0
-        width: 938
-        height: 1078
-    script:
-      name: "SlideScript"

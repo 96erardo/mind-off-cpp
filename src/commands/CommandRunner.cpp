@@ -73,18 +73,35 @@ void CommandRunner::init(const std::string& config) {
 			);
 		}
 		else if (command == "SLIDE") {
-			file >> action >> time >> duration >> name;
+			file >> action;
 
-			m_commands.push_back(
-				std::make_unique<SlideCommand>(
-					m_scene,
-					m_scene->getEntity("Slides"),
-					name,
-					duration,
-					time,
-					action
-				)
-			);
+			if (action == "OPEN") {
+				file >> time >> duration >> name;
+
+				m_commands.push_back(
+					std::make_unique<SlideCommand>(
+						m_scene,
+						m_scene->getEntity("Slides"),
+						name,
+						duration,
+						time
+					)
+				);
+
+			}
+			else {
+				file >> time >> duration;
+
+				m_commands.push_back(
+					std::make_unique<SlideCommand>(
+						m_scene,
+						m_scene->getEntity("Slides"),
+						duration,
+						time
+					)
+				);
+			}
+
 		}
 	}
 }

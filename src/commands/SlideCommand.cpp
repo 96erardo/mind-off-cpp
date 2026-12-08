@@ -1,14 +1,22 @@
 #include "SlideCommand.h"
 #include "pong/scripts/SlideScript.h"
 
-SlideCommand::SlideCommand (Scene* scene, Entity* slide, const std::string& textureName, float slideTime, float waitTime, const std::string& action): 
+SlideCommand::SlideCommand (Scene* scene, Entity* slide, const std::string& textureName, float slideTime, float waitTime): 
 	ICommand(scene),
 	m_slide(slide),
 	m_texture(textureName),
 	m_slideTime(slideTime), 
 	m_waitTime(waitTime),
 	m_elapsed(0.0f),
-	m_action(action) {}
+	m_action("OPEN") { }
+
+SlideCommand::SlideCommand(Scene* scene, Entity* slide, float slideTime, float waitTime) :
+	ICommand(scene),
+	m_slide(slide),
+	m_slideTime(slideTime),
+	m_waitTime(waitTime),
+	m_elapsed(0.0f),
+	m_action("CLOSE") { }
 
 void SlideCommand::start() {
 	if (m_action == "OPEN") {

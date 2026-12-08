@@ -1,6 +1,14 @@
 WAIT 1
 TALK You Ready?
 TALK Carlos Ready!
-SLIDE OPEN 1 0.25 Serving_1
-SLIDE OPEN 1 0.25 Serving_2
-SLIDE CLOSE 1 0.25 Nothing
+SLIDE OPEN 1.25 0.25 Serving_1
+SLIDE OPEN 1.25 0.25 Serving_2
+SLIDE OPEN 1.25 0.25 Serving_3
+TALK You Whoa!! Whoa!! Whoaaa!!
+SLIDE CLOSE 0.25 0.25
+TALK Carlos What?!
+TALK You What da hell is that serve?!!
+TALK You Do you actually play this shit?
+TALK Carlos Who's scared now?
+TALK You Okey you want to play serious?
+TALK You Lets get serious.
