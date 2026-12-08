@@ -154,6 +154,7 @@
     <ClCompile Include="src\commands\CommandRunner.cpp" />
     <ClCompile Include="src\commands\ICommand.cpp" />
     <ClCompile Include="src\commands\MoveCommand.cpp" />
+    <ClCompile Include="src\commands\PlayCommand.cpp" />
     <ClCompile Include="src\commands\SlideCommand.cpp" />
     <ClCompile Include="src\commands\TalkCommand.cpp" />
     <ClCompile Include="src\commands\TurnCommand.cpp" />
@@ -179,6 +180,8 @@
     <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
     <ClCompile Include="src\office\Scene_Office.cpp" />
     <ClCompile Include="src\pong\Scene_Pong.cpp" />
+    <ClCompile Include="src\pong\scripts\GameScript.cpp" />
+    <ClCompile Include="src\pong\scripts\PlayerScript.cpp" />
     <ClCompile Include="src\pong\scripts\PongScript.cpp" />
     <ClCompile Include="src\pong\scripts\SlideScript.cpp" />
   </ItemGroup>
@@ -187,6 +190,7 @@
     <ClInclude Include="src\commands\Direction.h" />
     <ClInclude Include="src\commands\ICommand.h" />
     <ClInclude Include="src\commands\MoveCommand.h" />
+    <ClInclude Include="src\commands\PlayCommand.h" />
     <ClInclude Include="src\commands\SlideCommand.h" />
     <ClInclude Include="src\commands\TalkCommand.h" />
     <ClInclude Include="src\commands\TurnCommand.h" />
@@ -209,6 +213,8 @@
     <ClInclude Include="src\office\scripts\OfficeScript.h" />
     <ClInclude Include="src\office\Scene_Office.h" />
     <ClInclude Include="src\pong\Scene_Pong.h" />
+    <ClInclude Include="src\pong\scripts\GameScript.h" />
+    <ClInclude Include="src\pong\scripts\PlayerScript.h" />
     <ClInclude Include="src\pong\scripts\PongScript.h" />
     <ClInclude Include="src\pong\scripts\SlideScript.h" />
   </ItemGroup>

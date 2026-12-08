@@ -12,9 +12,9 @@ void TalkCommand::start() {
 }
 
 CommandStatus TalkCommand::update(float dt) {
-	m_duration = std::min(m_duration + dt, 1.0f);
+	m_duration = std::min(m_duration + dt, 0.25f);
 
-	if (m_duration >= 1.0f) {
+	if (m_duration >= 0.25f) {
 		if (m_scene->has("Enter")) {
 			m_dialog->setVisible(false);
 

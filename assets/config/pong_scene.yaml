@@ -12,8 +12,37 @@ entities:
       name: "PongScript"
       params:
         - "assets/config/pong_scene.script.txt"
+  - name: "GameController"
+    tag: "Controller"
+    script:
+      name: "GameScript"
+  - name: "LeftScore"
+    tag: "UI"
+    parent: "GameController"
+    visible: true
+    transform:
+      position: [130.0,10.0]
+      angle: 0
+    text:
+      value: "0"
+      font: Dogica
+      size: 20
+      color: [255,255,255,255]
+  - name: "RightScore"
+    tag: "UI"
+    parent: "GameController"
+    visible: true
+    transform:
+      position: [170.0,10.0]
+      angle: 0
+    text:
+      value: "0"
+      font: Dogica
+      size: 20
+      color: [255,255,255,255]
   - name: "Player"
     tag: "Paddle"
+    parent: "GameController"
     transform:
       position: [10.0, 65.0]
       angle: 0
@@ -21,8 +50,11 @@ entities:
       width: 15
       height: 50
       color: [255,255,255,255]
+    script:
+      name: "PlayerScript"
   - name: "CPU"
     tag: "Paddle"
+    parent: "GameController"
     transform:
       position: [295.0, 65.0]
       angle: 0
@@ -32,6 +64,7 @@ entities:
       color: [255,255,255,255]
   - name: "Ball"
     tag: "Ball"
+    parent: "GameController"
     transform:
       position: [157.5, 87.5]
       angle: 0

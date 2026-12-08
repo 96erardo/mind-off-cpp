@@ -13,3 +13,7 @@ void CRectangle::setPosition(const sf::Vector2f& position) {
 void CRectangle::setFillColor(const sf::Color& color) {
 	m_rect.setFillColor(color);
 }
+
+sf::FloatRect CRectangle::getLocalBounds() const {
+	return m_rect.getLocalBounds();
+}

@@ -16,12 +16,8 @@ void Scene_Pong::init() {
     registerBinding(sf::Keyboard::Key::Space, "Enter");
     registerBinding(sf::Keyboard::Key::W,     "Up");
     registerBinding(sf::Keyboard::Key::Up,    "Up");
-    registerBinding(sf::Keyboard::Key::D,     "Right");
-    registerBinding(sf::Keyboard::Key::Right, "Right");
     registerBinding(sf::Keyboard::Key::S,     "Down");
     registerBinding(sf::Keyboard::Key::Down,  "Down");
-    registerBinding(sf::Keyboard::Key::A,     "Left");
-    registerBinding(sf::Keyboard::Key::Left,  "Left");
 }
 
 void Scene_Pong::doAction(const Action& action) {

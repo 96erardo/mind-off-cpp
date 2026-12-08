@@ -6,6 +6,7 @@
 #include "TurnCommand.h"
 #include "TalkCommand.h"
 #include "SlideCommand.h"
+#include "PlayCommand.h"
 
 CommandRunner::CommandRunner () {}
 
@@ -102,6 +103,14 @@ void CommandRunner::init(const std::string& config) {
 				);
 			}
 
+		}
+		else if (command == "PLAY") {
+			m_commands.push_back(
+				std::make_unique<PlayCommand>(
+					m_scene,
+					m_scene->getEntity("GameController")
+				)
+			);
 		}
 	}
 }

@@ -50,6 +50,8 @@ public:
     void draw(sf::RenderTarget& target, sf::RenderStates states) const override;
     void setPosition(const sf::Vector2f& position);
     void setFillColor(const sf::Color& color);
+
+    sf::FloatRect getLocalBounds() const;
 };
 
 class CText : public CDrawable {
