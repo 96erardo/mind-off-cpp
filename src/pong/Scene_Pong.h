@@ -8,7 +8,8 @@ class Scene_Pong : public Scene {
 
 	void init();
 	void sUpdate(float dt);
-	void sMovement();
+	void sMovement(float dt);
+	void sCollision();
 	void sAnimation();
 	void sRender(sf::RenderTarget& target) override;
 

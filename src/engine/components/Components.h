@@ -5,6 +5,7 @@
 #include "engine/graphics/Animation.h"
 
 class GameEngine;
+class Entity;
 
 class Component {
 public:
@@ -29,6 +30,14 @@ public:
         angle(a)
     {
     };
+};
+
+class CBoundingBox : public Component {
+public:
+    sf::Vector2f size = { 0,0 };
+    sf::Vector2f halfSize = { 0,0 };
+
+    CBoundingBox (float width, float height): size(width, height), halfSize(width / 2, height / 2) {}
 };
 
 class CDrawable : public Component, public sf::Drawable, public sf::Transformable {
@@ -145,6 +154,8 @@ public:
     virtual ~CScript() = default;
 
     virtual void update(float dt) = 0;
+
+    virtual void onCollide(Entity* entity) {};
 
 protected:
     GameEngine* game() const { return m_game; }

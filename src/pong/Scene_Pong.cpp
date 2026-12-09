@@ -33,13 +33,30 @@ void Scene_Pong::sUpdate(float dt) {
 }
 
 
-void Scene_Pong::sMovement() {
+void Scene_Pong::sMovement(float dt) {
     for (auto& entity : m_entities.getEntities()) {
         if (entity->hasComponent<CTransform>()) {
+            entity->getComponent<CTransform>().prevPos = entity->getComponent<CTransform>().pos;
+            entity->getComponent<CTransform>().pos += (entity->getComponent<CTransform>().vel * dt);
+
             if (entity->hasComponent<CDrawable>()) {
                 entity->getComponent<CDrawable>().setPosition(
                     entity->getComponent<CTransform>().pos
                 );
+            }
+        }
+    }
+}
+
+void Scene_Pong::sCollision() {
+    for (auto& entity : m_entities.getEntities()) {
+        if (entity->hasComponent<CBoundingBox>()) {
+            for (auto& collider : m_entities.getEntities()) {
+                if (collider->name() != entity->name() && collider->hasComponent<CBoundingBox>()) {
+                    if (entity->hasComponent<CScript>()) {
+                        entity->getComponent<CScript>().onCollide(collider.get());
+                    }
+                }
             }
         }
     }
@@ -66,8 +83,9 @@ void Scene_Pong::sRender(sf::RenderTarget& target) {
 void Scene_Pong::update(float dt) {
     m_entities.update();
 
+    sMovement(dt);
     sUpdate(dt);
-    sMovement();
+    sCollision();
     sAnimation();
 }
 

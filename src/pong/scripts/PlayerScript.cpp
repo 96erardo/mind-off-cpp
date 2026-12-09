@@ -10,6 +10,8 @@ void PlayerScript::update(float dt) {
 	if (m_paddle->parent()->getComponent<GameScript>().status() == GameStatus::Playing) {
 		float speed = 100.0f;
 
+		m_paddle->getComponent<CTransform>().prevPos = m_paddle->getComponent<CTransform>().pos;
+
 		if (m_game->currentScene()->has("Up")) {
 			m_paddle->getComponent<CTransform>().pos.y = std::max<float>(
 				m_paddle->getComponent<CTransform>().pos.y - (speed * dt),

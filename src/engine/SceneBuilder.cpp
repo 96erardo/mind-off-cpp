@@ -53,6 +53,14 @@ void SceneBuilder::build() {
 				);
 			}
 		}
+		if (e["bounding_box"].IsDefined()) {
+			const YAML::Node box = e["bounding_box"];
+
+			auto& component = entity->addComponent<CBoundingBox>(
+				box["width"].as<float>(),
+				box["height"].as<float>()
+			);
+		}
 		if (e["rectangle"].IsDefined()) {
 			const YAML::Node rect = e["rectangle"];
 

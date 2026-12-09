@@ -12,6 +12,8 @@ void CPUScript::update(float dt) {
 			(m_ball->getComponent<CTransform>().pos.y + 5)
 		);
 
+		m_paddle->getComponent<CTransform>().prevPos = m_paddle->getComponent<CTransform>().pos;
+
 		if (std::abs(dist) >= (m_speed * dt)) {
 			m_paddle->getComponent<CTransform>().pos.y -= m_speed * dt * (dist / std::abs(dist));
 		}

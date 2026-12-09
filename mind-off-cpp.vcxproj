@@ -171,6 +171,7 @@
     <ClCompile Include="src\engine\graphics\Animation.cpp" />
     <ClCompile Include="src\engine\graphics\Transition.cpp" />
     <ClCompile Include="src\engine\graphics\transitions\Fade.cpp" />
+    <ClCompile Include="src\engine\Physics.cpp" />
     <ClCompile Include="src\engine\Scene.cpp" />
     <ClCompile Include="src\engine\SceneBuilder.cpp" />
     <ClCompile Include="src\main.cpp" />
@@ -206,6 +207,7 @@
     <ClInclude Include="src\engine\graphics\Animation.h" />
     <ClInclude Include="src\engine\graphics\Transition.h" />
     <ClInclude Include="src\engine\graphics\transitions\Fade.h" />
+    <ClInclude Include="src\engine\Physics.h" />
     <ClInclude Include="src\engine\Scene.h" />
     <ClInclude Include="src\engine\SceneBuilder.h" />
     <ClInclude Include="src\menu\Scene_Menu.h" />
