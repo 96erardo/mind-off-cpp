@@ -1,10 +1,12 @@
 #pragma once
 #include "engine/Scene.h"
+#include "engine/Physics.h"
 #include "engine/SceneBuilder.h"
 #include "commands/CommandRunner.h";
 
 class Scene_Pong : public Scene {
 	SceneBuilder m_sceneBuilder;
+	Physics      m_physics;
 
 	void init();
 	void sUpdate(float dt);
