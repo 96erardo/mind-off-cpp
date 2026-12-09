@@ -117,6 +117,9 @@
     <ClCompile Include="src\pong\scripts\PlayerScript.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\pong\scripts\CPUScript.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -207,6 +210,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\pong\scripts\PlayerScript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\pong\scripts\CPUScript.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

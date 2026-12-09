@@ -180,6 +180,7 @@
     <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
     <ClCompile Include="src\office\Scene_Office.cpp" />
     <ClCompile Include="src\pong\Scene_Pong.cpp" />
+    <ClCompile Include="src\pong\scripts\CPUScript.cpp" />
     <ClCompile Include="src\pong\scripts\GameScript.cpp" />
     <ClCompile Include="src\pong\scripts\PlayerScript.cpp" />
     <ClCompile Include="src\pong\scripts\PongScript.cpp" />
@@ -213,6 +214,7 @@
     <ClInclude Include="src\office\scripts\OfficeScript.h" />
     <ClInclude Include="src\office\Scene_Office.h" />
     <ClInclude Include="src\pong\Scene_Pong.h" />
+    <ClInclude Include="src\pong\scripts\CPUScript.h" />
     <ClInclude Include="src\pong\scripts\GameScript.h" />
     <ClInclude Include="src\pong\scripts\PlayerScript.h" />
     <ClInclude Include="src\pong\scripts\PongScript.h" />
