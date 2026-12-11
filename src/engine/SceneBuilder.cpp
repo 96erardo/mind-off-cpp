@@ -198,12 +198,12 @@ void SceneBuilder::build() {
 			const std::string name = e["script"]["name"].as<std::string>();
 
 			if (name == "MenuScript") {
-				entity->addComponent<MenuScript>(m_game);
+				entity->addComponent<MenuScript>(m_game, entity);
 			}
 			else if (name == "OfficeScript") {
 				const std::string commands = e["script"]["params"][0].as<std::string>();
 
-				entity->addComponent<OfficeScript>(m_game, m_scene, commands);
+				entity->addComponent<OfficeScript>(m_game, entity, m_scene, commands);
 			}
 			else if (name == "DialogScript") {
 				entity->addComponent<DialogScript>(m_game, entity);
@@ -211,7 +211,7 @@ void SceneBuilder::build() {
 			else if (name == "PongScript") {
 				const std::string commands = e["script"]["params"][0].as<std::string>();
 
-				entity->addComponent<PongScript>(m_game, m_scene, commands);
+				entity->addComponent<PongScript>(m_game, entity, m_scene, commands);
 			}
 			else if (name == "SlideScript") {
 				entity->addComponent<SlideScript>(m_game, entity);
@@ -228,6 +228,9 @@ void SceneBuilder::build() {
 					entity,
 					m_scene->getEntity("Ball")
 				);
+			}
+			else if (name == "BallScript") {
+				
 			}
 		}
 	}

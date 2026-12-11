@@ -163,6 +163,7 @@
     <ClCompile Include="src\engine\Assets.cpp" />
     <ClCompile Include="src\engine\components\CAnimSprite.cpp" />
     <ClCompile Include="src\engine\components\CRectangle.cpp" />
+    <ClCompile Include="src\engine\components\CScript.cpp" />
     <ClCompile Include="src\engine\components\CSprite.cpp" />
     <ClCompile Include="src\engine\components\CText.cpp" />
     <ClCompile Include="src\engine\Entity.cpp" />
@@ -216,6 +217,7 @@
     <ClInclude Include="src\office\scripts\OfficeScript.h" />
     <ClInclude Include="src\office\Scene_Office.h" />
     <ClInclude Include="src\pong\Scene_Pong.h" />
+    <ClInclude Include="src\pong\scripts\BallScript.h" />
     <ClInclude Include="src\pong\scripts\CPUScript.h" />
     <ClInclude Include="src\pong\scripts\GameScript.h" />
     <ClInclude Include="src\pong\scripts\PlayerScript.h" />

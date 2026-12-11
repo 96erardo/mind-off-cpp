@@ -8,11 +8,13 @@ class PongScript : public CScript {
 public:
 	PongScript(
 		GameEngine* g,
+		Entity* e,
 		const std::string& commands
 	);
 
 	PongScript(
 		GameEngine* g,
+		Entity* e,
 		Scene* s,
 		const std::string& commands
 	);

@@ -1,12 +1,11 @@
 #pragma once
-#include "engine/components/Components.h"
 #include "engine/Entity.h"
+#include "engine/GameEngine.h"
+#include "engine/components/Components.h"
 
 class PlayerScript : public CScript {
-	Entity* m_paddle;
-
 public:
-	PlayerScript(GameEngine* g, Entity* paddle);
+	PlayerScript(GameEngine* game, Entity* entity);
 
 	void update(float dt) override;
 };

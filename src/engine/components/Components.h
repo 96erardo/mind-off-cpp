@@ -148,18 +148,27 @@ private:
 class CScript : public Component {
 protected:
     GameEngine* m_game = nullptr;
+    Entity*     m_entity;
+    
+    GameEngine* game() const { return m_game; }
 
 public:
-    explicit CScript(GameEngine* g) : m_game(g) {}
+    explicit CScript(GameEngine* g, Entity* e) : m_game(g), m_entity(e) {}
 
     virtual ~CScript() = default;
 
     virtual void update(float dt) = 0;
 
-    virtual void onCollide(Entity* entity) {};
+    template<typename T>
+    T& getComponent();
 
-protected:
-    GameEngine* game() const { return m_game; }
+    Entity* parent();
+
+    Entity* children(const std::string name);
+
+    void setVisible(bool visible);
+    
+    virtual void onCollide(Entity* entity) {};    
 };
 
 class CAnimation : public Component {

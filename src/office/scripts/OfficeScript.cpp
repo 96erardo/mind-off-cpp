@@ -2,12 +2,12 @@
 #include "pong/Scene_Pong.h"
 #include "engine/graphics/transitions/Fade.h"
 
-OfficeScript::OfficeScript(GameEngine* g, const std::string& commands) :
-	CScript(g), m_commandRunner(g->currentScene(), commands) {
+OfficeScript::OfficeScript(GameEngine* g, Entity* e, const std::string& commands) :
+	CScript(g,e), m_commandRunner(g->currentScene(), commands) {
 }
 
-OfficeScript::OfficeScript(GameEngine* g, Scene* s, const std::string& commands) :
-	CScript(g),
+OfficeScript::OfficeScript(GameEngine* g, Entity* e, Scene* s, const std::string& commands) :
+	CScript(g, e),
 	m_commandRunner(s, commands) {
 }
 

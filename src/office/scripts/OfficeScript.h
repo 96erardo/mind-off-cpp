@@ -8,11 +8,13 @@ class OfficeScript : public CScript {
 public:
 	OfficeScript(
 		GameEngine* g,
+		Entity* e,
 		const std::string& commands
 	);
 
 	OfficeScript(
 		GameEngine* g,
+		Entity* e,
 		Scene* s,
 		const std::string& commands
 	);

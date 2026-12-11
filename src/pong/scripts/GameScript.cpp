@@ -1,8 +1,7 @@
 #include "GameScript.h"
 
-GameScript::GameScript (GameEngine* g, Entity* controller): 
-	CScript(g), 
-	m_controller(controller), 
+GameScript::GameScript (GameEngine* game, Entity* entity): 
+	CScript(game, entity),  
 	m_status(GameStatus::Preparing) {}
 
 GameStatus GameScript::status() const {

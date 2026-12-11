@@ -1,10 +1,10 @@
 #include "PongScript.h"
 
-PongScript::PongScript(GameEngine* g, const std::string& commands): CScript(g), m_commandRunner(g->currentScene(), commands) {
+PongScript::PongScript(GameEngine* g, Entity* e, const std::string& commands): CScript(g,e), m_commandRunner(g->currentScene(), commands) {
 
 }
 
-PongScript::PongScript(GameEngine* g, Scene* s, const std::string& commands): CScript(g), m_commandRunner(s, commands) {
+PongScript::PongScript(GameEngine* g, Entity* e, Scene* s, const std::string& commands): CScript(g,e), m_commandRunner(s, commands) {
 
 }
 

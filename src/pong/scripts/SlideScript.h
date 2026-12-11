@@ -2,6 +2,7 @@
 #include "engine/Entity.h"
 #include "engine/GameEngine.h"
 #include "engine/components/Components.h"
+#include "engine/Entity.h"
 
 enum class SlideStatus {
 	Opening,
@@ -11,13 +12,12 @@ enum class SlideStatus {
 };
 
 class SlideScript : public CScript {
-	Entity*       m_slide;
 	SlideStatus   m_status;
 	sf::FloatRect m_imgSize;
 	float         m_duration;
 
 public:
-	SlideScript(GameEngine* g, Entity* slide);
+	SlideScript(GameEngine* game, Entity* entity);
 
 	SlideStatus status() const;
 

@@ -3,7 +3,6 @@
 #include "engine/components/Components.h"
 
 class DialogScript : public CScript {
-	Entity* m_dialog;
 public:
 	DialogScript(GameEngine* g, Entity* dialog);
 

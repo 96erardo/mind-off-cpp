@@ -94,3 +94,8 @@ public:
         return false;
     }
 };
+
+template<typename T>
+T& CScript::getComponent() {
+    return m_entity->getComponent<T>();
+}

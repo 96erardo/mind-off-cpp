@@ -9,14 +9,13 @@ enum class GameStatus {
 };
 
 class GameScript : public CScript {
-	Entity*    m_controller;
 	GameStatus m_status;
 	int        m_lScore = 0;
 	int        m_rScore = 0;
 	
 
 public:
-	GameScript(GameEngine* g, Entity* controller);
+	GameScript(GameEngine* game, Entity* entity);
 
 
 	void update(float dt) override;
