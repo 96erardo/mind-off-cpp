@@ -182,6 +182,7 @@
     <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
     <ClCompile Include="src\office\Scene_Office.cpp" />
     <ClCompile Include="src\pong\Scene_Pong.cpp" />
+    <ClCompile Include="src\pong\scripts\BallScript.cpp" />
     <ClCompile Include="src\pong\scripts\CPUScript.cpp" />
     <ClCompile Include="src\pong\scripts\GameScript.cpp" />
     <ClCompile Include="src\pong\scripts\PlayerScript.cpp" />

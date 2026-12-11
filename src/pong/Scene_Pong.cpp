@@ -55,15 +55,15 @@ void Scene_Pong::sCollision() {
     
     for (size_t i = 0; i < entities.size(); ++i) {
         auto& entity = entities[i];
-        
+
         if (!entity->hasComponent<CBoundingBox>() || !entity->hasComponent<CTransform>()) {
             continue;
         }
 
-        for (size_t j = i + 1; j < entities.size(); ++j) {
+        for (size_t j = 0; j < entities.size(); ++j) {
             auto& collider = entities[j];
-            
-            if (!collider->hasComponent<CBoundingBox>() || !collider->hasComponent<CTransform>()) {
+
+            if (i == j || !collider->hasComponent<CBoundingBox>() || !collider->hasComponent<CTransform>()) {
                 continue;
             }
 

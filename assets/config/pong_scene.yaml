@@ -86,6 +86,8 @@ entities:
       width: 10
       height: 10
       fixed: false
+    script:
+      name: "BallScript"
   - name: "Slides"
     tag: "UI"
     visible: false

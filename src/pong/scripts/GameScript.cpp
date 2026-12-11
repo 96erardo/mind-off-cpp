@@ -1,4 +1,6 @@
 #include "GameScript.h"
+#include "BallScript.h"
+
 
 GameScript::GameScript (GameEngine* game, Entity* entity): 
 	CScript(game, entity),  
@@ -9,9 +11,9 @@ GameStatus GameScript::status() const {
 }
 
 void GameScript::start () {
-	std::cout << "Game Started" << std::endl;
-
 	m_status = GameStatus::Playing;
+
+	children("Ball")->getComponent<BallScript>().start();
 }
 
 void GameScript::update(float dt) {

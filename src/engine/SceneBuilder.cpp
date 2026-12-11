@@ -9,6 +9,7 @@
 #include "pong/scripts/GameScript.h"
 #include "pong/scripts/PlayerScript.h"
 #include "pong/scripts/CPUScript.h"
+#include "pong/scripts/BallScript.h"
 
 SceneBuilder::SceneBuilder(const std::string& sceneFile, GameEngine* game, Scene* scene): m_game(game), m_scene(scene) {
 	m_config = YAML::LoadFile(sceneFile);
@@ -230,7 +231,10 @@ void SceneBuilder::build() {
 				);
 			}
 			else if (name == "BallScript") {
-				
+				entity->addComponent<BallScript>(
+					m_game,
+					entity
+				);
 			}
 		}
 	}
