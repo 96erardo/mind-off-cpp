@@ -34,10 +34,11 @@ public:
 
 class CBoundingBox : public Component {
 public:
-    sf::Vector2f size = { 0,0 };
+    sf::Vector2f size     = { 0,0 };
     sf::Vector2f halfSize = { 0,0 };
+    bool         fixed;
 
-    CBoundingBox (float width, float height): size(width, height), halfSize(width / 2, height / 2) {}
+    CBoundingBox (float width, float height, bool f = false): size(width, height), halfSize(width / 2, height / 2), fixed(f) {}
 };
 
 class CDrawable : public Component, public sf::Drawable, public sf::Transformable {

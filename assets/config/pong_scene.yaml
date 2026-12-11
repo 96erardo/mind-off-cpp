@@ -53,6 +53,7 @@ entities:
     bounding_box:
       width: 15
       height: 50
+      fixed: true
     script:
       name: "PlayerScript"
   - name: "CPU"
@@ -68,6 +69,7 @@ entities:
     bounding_box:
       width: 15
       height: 50
+      fixed: true
     script:
       name: "CPUScript"
   - name: "Ball"
@@ -83,6 +85,7 @@ entities:
     bounding_box:
       width: 10
       height: 10
+      fixed: false
   - name: "Slides"
     tag: "UI"
     visible: false
