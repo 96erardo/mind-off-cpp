@@ -92,11 +92,11 @@ entities:
     tag: "Wall"
     parent: "GameController"
     transform:
-      position: [0.0, -10.0]
+      position: [0.0, -50.0]
       angle: 0
     bounding_box:
       width: 320
-      height: 10
+      height: 50
       fixed: true
   - name: "LowerWall"
     tag: "Wall"
@@ -106,8 +106,30 @@ entities:
       angle: 0
     bounding_box:
       width: 320
-      height: 10
+      height: 50
       fixed: true
+  - name: "LeftGoal"
+    tag: "Wall"
+    parent: "GameController"
+    transform:
+      position: [-25.0, 0.0]
+      angle: 0
+    bounding_box:
+      width: 25
+      height: 180
+      fixed: true
+      area: true
+  - name: "RightGoal"
+    tag: "Wall"
+    parent: "GameController"
+    transform:
+      position: [320.0, 0.0]
+      angle: 0
+    bounding_box:
+      width: 25
+      height: 180
+      fixed: true
+      area: true
   - name: "Slides"
     tag: "UI"
     visible: false

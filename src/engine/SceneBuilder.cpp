@@ -57,11 +57,13 @@ void SceneBuilder::build() {
 		if (e["bounding_box"].IsDefined()) {
 			const YAML::Node box = e["bounding_box"];
 			bool fixed = box["fixed"].IsDefined() ? box["fixed"].as<bool>() : false;
+			bool area = box["area"].IsDefined() ? box["area"].as<bool>() : false;
 
 			auto& component = entity->addComponent<CBoundingBox>(
 				box["width"].as<float>(),
 				box["height"].as<float>(),
-				fixed
+				fixed,
+				area
 			);
 		}
 		if (e["rectangle"].IsDefined()) {

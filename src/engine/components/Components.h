@@ -37,8 +37,9 @@ public:
     sf::Vector2f size     = { 0,0 };
     sf::Vector2f halfSize = { 0,0 };
     bool         fixed;
+    bool         area;
 
-    CBoundingBox (float width, float height, bool f = false): size(width, height), halfSize(width / 2, height / 2), fixed(f) {}
+    CBoundingBox (float width, float height, bool f = false, bool a = false): size(width, height), halfSize(width / 2, height / 2), fixed(f), area(a) {}
 };
 
 class CDrawable : public Component, public sf::Drawable, public sf::Transformable {

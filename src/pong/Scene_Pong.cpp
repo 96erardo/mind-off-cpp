@@ -73,16 +73,16 @@ void Scene_Pong::sCollision() {
                 continue;
             }
 
-            if (!entity->getComponent<CBoundingBox>().fixed) {
+            if (!entity->getComponent<CBoundingBox>().fixed && !collider->getComponent<CBoundingBox>().area) {
                 auto prevOverlap = m_physics.GetPreviousOverlap(entity.get(), collider.get());
 
 
                 if (prevOverlap.x > 0) {
                     if (entity->getComponent<CTransform>().prevPos.y > collider->getComponent<CTransform>().prevPos.y) {
-                        entity->getComponent<CTransform>().pos -= sf::Vector2f(0.0f, overlap.y);
+                        entity->getComponent<CTransform>().pos += sf::Vector2f(0.0f, overlap.y);
                     }
                     else {
-                        entity->getComponent<CTransform>().pos += sf::Vector2f(0.0f, overlap.y);
+                        entity->getComponent<CTransform>().pos -= sf::Vector2f(0.0f, overlap.y);
                     }
                 }
                 else if (prevOverlap.y > 0) {
