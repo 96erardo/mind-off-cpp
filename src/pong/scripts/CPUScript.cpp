@@ -25,7 +25,7 @@ void CPUScript::update(float dt) {
 		getComponent<CTransform>().pos.y = std::clamp<float>(
 			getComponent<CTransform>().pos.y,
 			0.0f,
-			m_game->size().y - (m_height / 2)
+			m_game->size().y - m_height
 		);
 	}
 }

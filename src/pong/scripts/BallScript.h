@@ -10,7 +10,8 @@ enum class BallStatus {
 
 class BallScript : public CScript {
 	BallStatus   m_status;
-	sf::Vector2f m_vel = { -20.0f, 0.0f };
+	sf::Vector2f m_direction = { 0.0f, 0.0f };
+	float        m_speed = 200.0f;
 	float        m_elapsed = 0.0f;
 
 public:
@@ -19,4 +20,6 @@ public:
 	void start();
 
 	void update(float dt) override;
+
+	void onCollide(Entity* collider) override;
 };

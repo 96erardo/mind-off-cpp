@@ -88,6 +88,26 @@ entities:
       fixed: false
     script:
       name: "BallScript"
+  - name: "UpperWall"
+    tag: "Wall"
+    parent: "GameController"
+    transform:
+      position: [0.0, -10.0]
+      angle: 0
+    bounding_box:
+      width: 320
+      height: 10
+      fixed: true
+  - name: "LowerWall"
+    tag: "Wall"
+    parent: "GameController"
+    transform:
+      position: [0.0, 180.0]
+      angle: 0
+    bounding_box:
+      width: 320
+      height: 10
+      fixed: true
   - name: "Slides"
     tag: "UI"
     visible: false

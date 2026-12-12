@@ -21,7 +21,7 @@ void PlayerScript::update(float dt) {
 		else if (m_game->currentScene()->has("Down")) {
 			getComponent<CTransform>().pos.y = std::min<float>(
 				getComponent<CTransform>().pos.y + (speed * dt),
-				m_game->size().y - getComponent<CRectangle>().getLocalBounds().size.y
+				m_game->size().y - getComponent<CBoundingBox>().size.y
 			);
 		}
 	}

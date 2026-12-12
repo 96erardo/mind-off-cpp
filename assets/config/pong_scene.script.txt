@@ -1,4 +1,5 @@
 WAIT 1
+PLAY
 TALK You Ready?
 TALK Carlos Ready!
 SLIDE OPEN 1.25 0.25 Serving_1
@@ -12,4 +13,3 @@ TALK You Do you actually play this shit?
 TALK Carlos Who's scared now?
 TALK You Okey you want to play serious?
 TALK You Lets get serious.
-PLAY

@@ -95,15 +95,19 @@ void Scene_Pong::sCollision() {
                 }
             }
 
-            entity->getComponent<CScript>().onCollide(collider.get());
+            if (entity->hasComponent<CScript>()) {
+                entity->getComponent<CScript>().onCollide(collider.get());
+            }
         }
     }
 }
 
 void Scene_Pong::sAnimation() {
     for (auto& entity : m_entities.getEntities()) {
-        if (entity->hasComponent<CAnimSprite>()) {
-            entity->getComponent<CAnimSprite>().update();
+        if (entity->hasComponent<CDrawable>()) {
+            entity->getComponent<CDrawable>().setPosition(
+                entity->getComponent<CTransform>().pos
+            );
         }
     }
 }
