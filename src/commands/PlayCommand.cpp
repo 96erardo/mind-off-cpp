@@ -12,7 +12,7 @@ void PlayCommand::start() {
 CommandStatus PlayCommand::update(float dt) {
 	GameStatus status = m_controller->getComponent<GameScript>().status();
 
-	if (status == GameStatus::Ended) {
+	if (status == GameStatus::Won || status == GameStatus::Lost) {
 		return CommandStatus::Finished;
 	}
 

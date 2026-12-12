@@ -44,7 +44,7 @@ entities:
     tag: "Paddle"
     parent: "GameController"
     transform:
-      position: [10.0, 65.0]
+      position: [15.0, 65.0]
       angle: 0
     rectangle:
       width: 15
@@ -60,7 +60,7 @@ entities:
     tag: "Paddle"
     parent: "GameController"
     transform:
-      position: [295.0, 65.0]
+      position: [290.0, 65.0]
       angle: 0
     rectangle:
       width: 15
@@ -109,25 +109,25 @@ entities:
       height: 50
       fixed: true
   - name: "LeftGoal"
-    tag: "Wall"
+    tag: "Goal"
     parent: "GameController"
     transform:
-      position: [-25.0, 0.0]
+      position: [-25.0, -20.0]
       angle: 0
     bounding_box:
       width: 25
-      height: 180
+      height: 220
       fixed: true
       area: true
   - name: "RightGoal"
-    tag: "Wall"
+    tag: "Goal"
     parent: "GameController"
     transform:
-      position: [320.0, 0.0]
+      position: [320.0, -20.0]
       angle: 0
     bounding_box:
       width: 25
-      height: 180
+      height: 220
       fixed: true
       area: true
   - name: "Slides"

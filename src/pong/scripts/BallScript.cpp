@@ -1,25 +1,35 @@
 #include "BallScript.h"
-#include "engine/Entity.h";
+#include "engine/Entity.h"
+#include "engine/GameEngine.h"
 
 BallScript::BallScript(GameEngine* game, Entity* entity): CScript(game, entity), m_status(BallStatus::Stopped) {
-
+	
 }
 
-void BallScript::start() {
+void BallScript::start(Side turn, float time) {
 	m_status = BallStatus::Preparing;
+	m_prepareTime = time;
 	m_elapsed = 0.0f;
-	getComponent<CTransform>().vel = { 0.0f,0.0f };
+
+	float scale = static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX);
+
+	m_direction.x = turn == Side::Left ? -1 : 1;
+	m_direction.y = -1 + scale * 2;
+
+	getComponent<CTransform>().pos = sf::Vector2f(
+		(m_game->size().x / 2) - getComponent<CBoundingBox>().halfSize.x,
+		(m_game->size().y / 2) - getComponent<CBoundingBox>().halfSize.y
+	);
+
+	getComponent<CTransform>().vel = sf::Vector2f(0.0f, 0.0f);
 }
 
 void BallScript::update(float dt) {
 	if (m_status == BallStatus::Preparing) {
-		m_elapsed = std::min<float>(m_elapsed + dt, 1.0f);
+		m_elapsed = std::min<float>(m_elapsed + dt, m_prepareTime);
 
-		if (m_elapsed == 1.0f) {
+		if (m_elapsed == m_prepareTime) {
 			m_status = BallStatus::Playing;
-			
-			m_direction.x = -1.0f;
-			m_direction.y = 0.0f;
 			
 			getComponent<CTransform>().vel = m_direction.normalized() * m_speed;
 		}
@@ -27,6 +37,12 @@ void BallScript::update(float dt) {
 	else if (m_status == BallStatus::Playing) {
 
 	}
+}
+
+void BallScript::stop() {
+	m_status = BallStatus::Finished;
+
+	getComponent<CTransform>().vel = sf::Vector2f(0.0f, 0.0f);
 }
 
 void BallScript::onCollide(Entity* collider) {
@@ -44,7 +60,13 @@ void BallScript::onCollide(Entity* collider) {
 		m_direction.y *= -1;
 
 		getComponent<CTransform>().vel = m_direction.normalized() * m_speed;
-	}
 
-	std::cout << "Collided with " << collider->name() << std::endl;
+	} if (collider->tag() == "Goal") {
+		if (collider->name() == "LeftGoal") {
+			parent()->getComponent<GameScript>().score(Side::Right);
+		}
+		else {
+			parent()->getComponent<GameScript>().score(Side::Left);
+		}
+	}
 }
