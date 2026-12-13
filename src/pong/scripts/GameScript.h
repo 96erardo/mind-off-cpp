@@ -17,8 +17,8 @@ enum class Side {
 class GameScript : public CScript {
 	GameStatus m_status;
 	Side       m_turn = Side::Left;
-	int        m_lScore = 10;
-	int        m_rScore = 9;
+	int        m_lScore = 0;
+	int        m_rScore = 0;
 	int        m_serves = 1;
 	int        m_servesPerPlayer = 2;
 public:

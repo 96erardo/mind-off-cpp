@@ -1,0 +1,57 @@
+TURN Carlos 1
+TURN You 3
+WAIT 2.2
+TALK You Did we really spend two hours on this?
+TALK Carlos Looks like it, yeah...
+TALK You Lister bro...
+TALK You I know you've been stressed out about the code,\nthe fact you havent finish it an the bugs
+TALK You You didnt say anything wrong yesterday
+TALK You I just wanted to get your mind off of work
+TALK You At least for half a day
+TALK You Dont push yourself too hard ok?
+TALK You I know we put all eggs in this basket
+TALK You But this is also supposed to be fun for us
+TALK Carlos Wao!
+TALK Carlos Thanks man...
+TALK ??? Excuse Me!!!
+TURN Carlos 2
+TURN You 2
+MOVE Manager 0 6
+WAIT 1
+TALK Manager Is that table from the shared space?
+TALK You Ummmm...
+TALK You Why do you ask?
+TALK Manager The one that SHOULD be there is missing
+TALK Manager And this is the last place it was left for me \nto search for it
+TALK You Oh!
+TALK You Well if you put it like that
+TALK You Then yeah i think this might be the one
+TALK You We'll move it there for you
+TALK Manager You know you are in trouble, right?
+TALK You Hmmm...
+TALK You Was that wrong?
+TALK You Should we not have done that?
+TALK Manager ...
+TALK You I tell you, I gotta plead ignorance in this thing \nbecause
+TALK You If anyone had said anything to me at all when I \nfirst started here
+TALK You Than that sort of thing was frowned upon...
+TALK You ...
+TALK You You know cause I've worked in a lot of coworks and \nlet me tell you, people do that all the time
+TALK You *nervious laugh*
+TALK Manager ...
+TALK Manager This calls for contract termination WITHOUY ANY \nreffound
+TALK You Wait a minute!
+TALK You I ChatGPT'ed the contract and in no \nplace there is mention on this being illegal
+TALK Manager ...
+TALK Manager Put the table back in its place!
+TALK Manager You are in BIG trouble
+MOVE Manager 2 2
+MOVE Manager 3 10
+TURN Carlos 1
+TURN You 3
+TALK Carlos You think he bought it?
+TALK You I wasnt bluffing, I ChatGPT'ed it
+TALK You Guess we'll have to wait and see
+TALK Carlos Yeah...
+TALK You Common! Help me put this back there
+TALK Carlos Sure!

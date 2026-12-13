@@ -230,6 +230,7 @@
   <ItemGroup>
     <Text Include="assets\config\first_scene.script.txt" />
     <Text Include="assets\config\globals.txt" />
+    <Text Include="assets\config\last_scene.script.txt" />
     <Text Include="assets\config\pong_scene.script.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -239,6 +240,7 @@
   <ItemGroup>
     <Image Include="assets\textures\character_1.png" />
     <Image Include="assets\textures\character_2.png" />
+    <Image Include="assets\textures\character_3.png" />
     <Image Include="assets\textures\office_items.png" />
     <Image Include="assets\textures\office_tilemap_complete.png" />
     <Image Include="assets\textures\serving_1.png" />
@@ -248,6 +250,7 @@
   <ItemGroup>
     <None Include="assets\config\game_over_scene.yaml" />
     <None Include="assets\config\menu_scene.yaml" />
+    <None Include="assets\config\office_end_scene.yaml" />
     <None Include="assets\config\office_start_scene.yaml" />
     <None Include="assets\config\pong_scene.yaml" />
   </ItemGroup>

@@ -2,7 +2,7 @@
 #include "GameScript.h"
 #include "engine/Entity.h"
 
-CPUScript::CPUScript(GameEngine* game, Entity* entity, Entity* ball) : CScript(game, entity), m_ball(ball), m_speed(100), m_height(50) {
+CPUScript::CPUScript(GameEngine* game, Entity* entity, Entity* ball) : CScript(game, entity), m_ball(ball), m_speed(20), m_height(50) {
 
 }
 

@@ -1,5 +1,6 @@
 #include "OfficeScript.h"
 #include "pong/Scene_Pong.h"
+#include "menu/Scene_Menu.h"
 #include "engine/graphics/transitions/Fade.h"
 
 OfficeScript::OfficeScript(GameEngine* g, Entity* e, const std::string& commands) :
@@ -15,6 +16,11 @@ void OfficeScript::update(float dt) {
 	m_commandRunner.update(dt);
 
 	if (m_commandRunner.isFinished()) {
-		m_game->changeScene("Pong", new Scene_Pong(m_game, "assets/config/pong_scene.yaml"), new Fade(1));
+		if (children("Manager") == nullptr) {
+			m_game->changeScene("Pong", new Scene_Pong(m_game, "assets/config/pong_scene.yaml"), new Fade(1));
+		}
+		else {
+			m_game->changeScene("Office", new Scene_Menu(m_game, "assets/config/menu_scene.yaml"), new Fade(1));
+		}
 	}
 }

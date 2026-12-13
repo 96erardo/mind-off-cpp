@@ -1,6 +1,9 @@
 #include "GameScript.h"
 #include "BallScript.h"
-
+#include "engine/GameEngine.h"
+#include "office/Scene_Office.h"
+#include "menu/Scene_Menu.h"
+#include "engine/graphics/transitions/Fade.h"
 
 GameScript::GameScript (GameEngine* game, Entity* entity): 
 	CScript(game, entity),  
@@ -55,10 +58,14 @@ void GameScript::handlePoint() {
 		m_status = GameStatus::Won;
 
 		children("Ball")->getComponent<BallScript>().stop();
+
+		m_game->changeScene("Office", new Scene_Office(m_game, "assets/config/office_end_scene.yaml"), new Fade(2.0f));
 	}
 	else if (m_rScore > 10 && (m_rScore - m_lScore) >= 2) {
 		m_status = GameStatus::Lost;
 
 		children("Ball")->getComponent<BallScript>().stop();
+
+		m_game->changeScene("Menu", new Scene_Menu(m_game, "assets/config/game_over_scene.yaml"), new Fade(2.0f));
 	}
 }

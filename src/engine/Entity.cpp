@@ -44,7 +44,7 @@ Entity* Entity::children(const std::string& name) {
 		}
 	}
 	
-	throw "Could not find children";
+	return nullptr;
 }
 
 bool Entity::isActive() const {
