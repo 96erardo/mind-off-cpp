@@ -177,6 +177,7 @@
     <ClCompile Include="src\engine\SceneBuilder.cpp" />
     <ClCompile Include="src\main.cpp" />
     <ClCompile Include="src\menu\Scene_Menu.cpp" />
+    <ClCompile Include="src\menu\scripts\GameOverScript.cpp" />
     <ClCompile Include="src\menu\scripts\MenuScript.cpp" />
     <ClCompile Include="src\office\scripts\DialogScript.cpp" />
     <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
@@ -213,6 +214,7 @@
     <ClInclude Include="src\engine\Scene.h" />
     <ClInclude Include="src\engine\SceneBuilder.h" />
     <ClInclude Include="src\menu\Scene_Menu.h" />
+    <ClInclude Include="src\menu\scripts\GameOverScript.h" />
     <ClInclude Include="src\menu\scripts\MenuScript.h" />
     <ClInclude Include="src\office\scripts\DialogScript.h" />
     <ClInclude Include="src\office\scripts\OfficeScript.h" />
@@ -244,6 +246,7 @@
     <Image Include="assets\textures\serving_3.png" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\config\game_over_scene.yaml" />
     <None Include="assets\config\menu_scene.yaml" />
     <None Include="assets\config\office_start_scene.yaml" />
     <None Include="assets\config\pong_scene.yaml" />

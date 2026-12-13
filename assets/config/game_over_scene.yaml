@@ -1,0 +1,25 @@
+entities:
+  - name: "Root"
+    tag: "System"
+    script: 
+      name: "GameOverScript"
+  - name: "Restart"
+    tag: "Text"
+    transform:
+      position: [20.0, 140.0]
+      angle: 0
+    text:
+      value: "Restart(R)"
+      font: Dogica
+      size: 10
+      color: [0,0,0,255]
+  - name: "Cancel"
+    tag: "Text"
+    transform:
+      position: [200.0, 140.0]
+      angle: 0
+    text:
+      value: "Cancel(C)"
+      font: Dogica
+      size: 10
+      color: [0,0,0,255]

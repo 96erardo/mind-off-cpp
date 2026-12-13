@@ -129,6 +129,9 @@
     <ClCompile Include="src\pong\scripts\BallScript.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\menu\scripts\GameOverScript.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\engine\GameEngine.h">
@@ -230,6 +233,9 @@
     <ClInclude Include="src\pong\scripts\BallScript.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\menu\scripts\GameOverScript.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="assets\config\globals.txt" />
@@ -267,5 +273,6 @@
     <None Include="assets\config\menu_scene.yaml" />
     <None Include="assets\config\office_start_scene.yaml" />
     <None Include="assets\config\pong_scene.yaml" />
+    <None Include="assets\config\game_over_scene.yaml" />
   </ItemGroup>
 </Project>

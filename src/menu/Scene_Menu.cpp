@@ -14,6 +14,8 @@ void Scene_Menu::doAction(const Action& action) {
 void Scene_Menu::init() {
 	registerBinding(sf::Keyboard::Key::Enter, "Enter");
 	registerBinding(sf::Keyboard::Key::Space, "Enter");
+	registerBinding(sf::Keyboard::Key::R, "Retry");
+	registerBinding(sf::Keyboard::Key::C, "Cancel");
 }
 
 void Scene_Menu::sUpdate(float dt) {
