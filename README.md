@@ -1,5 +1,10 @@
 # mind-off-cpp
 
+![Game Title](/assets/textures/screenshot_title.png)
+![In Office View](/assets/textures/screenshot_office.png)
+![In Game View](/assets/textures/screenshot_game.png)
+
+
 `mind-off-cpp` is a Windows game prototype written in C++17. It starts in a
 single-player Pong match against a computer opponent, with scripted dialogue
 and sprite animations. The repository also contains a menu and an office scene.
