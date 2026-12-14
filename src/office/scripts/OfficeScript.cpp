@@ -20,7 +20,7 @@ void OfficeScript::update(float dt) {
 			m_game->changeScene("Pong", new Scene_Pong(m_game, "assets/config/pong_scene.yaml"), new Fade(1));
 		}
 		else {
-			m_game->changeScene("Office", new Scene_Menu(m_game, "assets/config/menu_scene.yaml"), new Fade(1));
+			m_game->changeScene("Warning", new Scene_Menu(m_game, "assets/config/warning_scene.yaml"), new Fade(5.0f));
 		}
 	}
 }

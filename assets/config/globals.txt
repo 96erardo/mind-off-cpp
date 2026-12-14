@@ -10,3 +10,4 @@ Texture    OfficeItems   assets/textures/office_items.png
 Texture    Serving_1     assets/textures/serving_1.png
 Texture    Serving_2     assets/textures/serving_2.png
 Texture    Serving_3     assets/textures/serving_3.png
+Texture    WarningSign   assets/textures/warning_sign.png

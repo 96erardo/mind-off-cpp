@@ -179,6 +179,7 @@
     <ClCompile Include="src\menu\Scene_Menu.cpp" />
     <ClCompile Include="src\menu\scripts\GameOverScript.cpp" />
     <ClCompile Include="src\menu\scripts\MenuScript.cpp" />
+    <ClCompile Include="src\menu\scripts\WarningScript.cpp" />
     <ClCompile Include="src\office\scripts\DialogScript.cpp" />
     <ClCompile Include="src\office\scripts\OfficeScript.cpp" />
     <ClCompile Include="src\office\Scene_Office.cpp" />
@@ -216,6 +217,7 @@
     <ClInclude Include="src\menu\Scene_Menu.h" />
     <ClInclude Include="src\menu\scripts\GameOverScript.h" />
     <ClInclude Include="src\menu\scripts\MenuScript.h" />
+    <ClInclude Include="src\menu\scripts\WarningScript.h" />
     <ClInclude Include="src\office\scripts\DialogScript.h" />
     <ClInclude Include="src\office\scripts\OfficeScript.h" />
     <ClInclude Include="src\office\Scene_Office.h" />
@@ -248,6 +250,7 @@
     <Image Include="assets\textures\serving_2.png" />
     <Image Include="assets\textures\serving_3.png" />
     <Image Include="assets\textures\title.png" />
+    <Image Include="assets\textures\warning_sign.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\config\game_over_scene.yaml" />
@@ -255,6 +258,7 @@
     <None Include="assets\config\office_end_scene.yaml" />
     <None Include="assets\config\office_start_scene.yaml" />
     <None Include="assets\config\pong_scene.yaml" />
+    <None Include="assets\config\warning_scene.yaml" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

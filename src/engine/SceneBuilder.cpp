@@ -2,6 +2,7 @@
 #include "SceneBuilder.h"
 #include "GameEngine.h"
 #include "menu/scripts/MenuScript.h"
+#include "menu/scripts/WarningScript.h"
 #include "menu/scripts/GameOverScript.h"
 #include "office/scripts/OfficeScript.h"
 #include "office/scripts/DialogScript.h"
@@ -244,6 +245,12 @@ void SceneBuilder::build() {
 			}
 			else if (name == "GameOverScript") {
 				entity->addComponent<GameOverScript>(
+					m_game,
+					entity
+				);
+			}
+			else if (name == "WarningScript") {
+				entity->addComponent<WarningScript>(
 					m_game,
 					entity
 				);

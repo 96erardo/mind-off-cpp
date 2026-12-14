@@ -1,0 +1,18 @@
+entities:
+  - name: "Root"
+    tag: "System"
+    script:
+      name: "WarningScript"
+  - name: "Warning"
+    tag: "Image"
+    transform:
+      position: [0.0, 0.0]
+      angle: 0
+    sprite:
+      texture: "WarningSign"
+      config:
+        x: 0
+        y: 0
+        width: 1672
+        height: 940
+      scale: 0.2
