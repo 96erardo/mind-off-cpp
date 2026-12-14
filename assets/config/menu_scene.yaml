@@ -4,6 +4,19 @@ entities:
     script: 
       name: "MenuScript"
   - name: "Title"
+    tag: "Image"
+    transform:
+      position: [80.0, 20.0]
+      angle: 0
+    sprite:
+      texture: "Title"
+      config:
+        x: 0
+        y: 0
+        width: 1045
+        height: 681
+      scale: 0.15
+  - name: "Subtitle"
     tag: "Text"
     transform:
       position: [40.0, 140.0]

@@ -119,6 +119,7 @@ void SceneBuilder::build() {
 		}
 		if (e["sprite"].IsDefined()) {
 			const std::string texName = e["sprite"]["texture"].as<std::string>();
+			float scale = e["sprite"]["scale"].IsDefined() ? e["sprite"]["scale"].as<float>() : 1.0f;
 			
 			sf::Vector2i position{
 				e["sprite"]["config"]["x"].as<int>(),
@@ -138,6 +139,8 @@ void SceneBuilder::build() {
 			if (entity->hasComponent<CTransform>()) {
 				entity->getComponent<CSprite>().setPosition(entity->getComponent<CTransform>().pos);
 			}
+
+			entity->getComponent<CSprite>().setScale(sf::Vector2f(scale, scale));
 		}
 		if (e["animated_sprite"].IsDefined()) {
 			const std::string texName = e["animated_sprite"]["texture"].as<std::string>();

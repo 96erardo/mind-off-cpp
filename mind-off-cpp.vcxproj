@@ -241,11 +241,13 @@
     <Image Include="assets\textures\character_1.png" />
     <Image Include="assets\textures\character_2.png" />
     <Image Include="assets\textures\character_3.png" />
+    <Image Include="assets\textures\game_over.png" />
     <Image Include="assets\textures\office_items.png" />
     <Image Include="assets\textures\office_tilemap_complete.png" />
     <Image Include="assets\textures\serving_1.png" />
     <Image Include="assets\textures\serving_2.png" />
     <Image Include="assets\textures\serving_3.png" />
+    <Image Include="assets\textures\title.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\config\game_over_scene.yaml" />

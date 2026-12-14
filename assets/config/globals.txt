@@ -1,5 +1,7 @@
 Font       Dogica        assets/fonts/dogica.ttf
 Font       DogicaBold    assets/fonts/dogica.ttf
+Texture    Title         assets/textures/title.png
+Texture    GameOver      assets/textures/game_over.png
 Texture    Character_1   assets/textures/character_1.png
 Texture    Character_2   assets/textures/character_2.png
 Texture    Character_3   assets/textures/character_3.png

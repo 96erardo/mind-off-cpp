@@ -3,6 +3,19 @@ entities:
     tag: "System"
     script: 
       name: "GameOverScript"
+  - name: "Title"
+    tag: "Image"
+    transform:
+      position: [80.0, 20.0]
+      angle: 0
+    sprite:
+      texture: "GameOver"
+      config:
+        x: 0
+        y: 0
+        width: 1536
+        height: 1024
+      scale: 0.1
   - name: "Restart"
     tag: "Text"
     transform:
